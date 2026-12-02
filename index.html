@@ -265,6 +265,102 @@ body.rol-chef .tabs button:not([data-t=recetas]):not([data-t=fichas]):not([data-
 .banner.ok-b{border-color:var(--ok);background:rgba(127,199,154,.08);margin-bottom:14px}
 .f-lin td{vertical-align:top}
 details.card summary{cursor:pointer}
+/* ===== Precio inteligente, editor y recetario ===== */
+.x-new{display:block;font-size:.7rem;color:var(--ok);margin-top:2px}
+.pi{display:grid;gap:10px}
+.pi-rec{border:1px solid var(--gold);padding:12px 14px;background:rgba(201,164,92,.07);display:grid;gap:2px}
+.pi-rec span{font-family:var(--f-mono);font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.pi-rec b{font-size:1.7rem;color:var(--gold-hi);font-weight:600}.pi-rec small{color:var(--dim);font-size:.78rem}
+.pi-rango{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.pi-rango div{background:var(--panel);padding:8px 10px;display:grid;gap:2px}.pi-rango span{font-size:.62rem;color:var(--dim);font-family:var(--f-mono);letter-spacing:.06em;text-transform:uppercase}.pi-rango b{font-size:.95rem}
+.pi-t td{padding:6px 8px;font-size:.82rem}
+textarea{width:100%;box-sizing:border-box}
+.rt-list{display:grid;gap:10px}
+.rt-card{border:1px solid var(--line);background:linear-gradient(180deg,rgba(20,49,38,.55),rgba(14,34,25,.55))}
+.rt-card.open{border-color:var(--gold)}
+.rt-h{all:unset;box-sizing:border-box;width:100%;display:flex;justify-content:space-between;gap:12px;align-items:center;padding:14px 16px;cursor:pointer;flex-wrap:wrap}
+.rt-h:focus-visible{outline:2px solid var(--gold-hi)}
+.rt-h b{display:block;font-size:1.02rem;color:var(--beige)}.rt-h small{color:var(--dim);font-size:.8rem}
+.rt-tags{display:flex;gap:6px;flex-wrap:wrap}
+.rt-b{padding:0 16px 16px;display:grid;gap:14px}
+.rt-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}@media (max-width:820px){.rt-g{grid-template-columns:1fr}}
+.rt-b h4{margin:0 0 8px;font-family:var(--f-mono);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.rt-ing{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.rt-ing li{display:grid;grid-template-columns:110px 1fr auto;gap:10px;padding:5px 0;border-bottom:1px solid var(--line);font-size:.9rem;align-items:start}
+.rt-q{font-variant-numeric:tabular-nums;color:var(--gold-hi)}.rt-c{color:var(--dim);font-size:.8rem;font-variant-numeric:tabular-nums}
+.rt-sub summary{cursor:pointer;font-size:.75rem;color:var(--info)}.rt-sub .rt-ing{margin:6px 0 4px 8px;border-left:2px solid var(--line-2);padding-left:8px}
+.rt-sub .rt-ing li{grid-template-columns:90px 1fr auto;font-size:.82rem}
+.rt-pasos{margin:0;padding-left:20px;display:grid;gap:8px;color:var(--beige);line-height:1.5}
+.rt-ficha{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;border-top:1px solid var(--line);padding-top:12px}
+.rt-ficha .mono{color:var(--gold)}.rt-ficha p{margin:4px 0 0;font-size:.86rem;color:var(--beige)}
+/* ===== Interfaz más limpia ===== */
+.tabs button small{display:none}
+.tabs button[aria-selected=true] small{display:block}
+.tabs button:hover small{display:block}
+.tabs .ng{cursor:pointer;display:flex;justify-content:space-between;align-items:center;user-select:none}
+.tabs .ng::after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin-right:4px;transition:transform .2s}
+.tabs .ng.cerrado::after{transform:rotate(-45deg)}
+.tabs .ng:hover{color:var(--dim)}
+details.intro{margin-top:6px}
+details.intro summary{cursor:pointer;color:var(--gold);font-size:.82rem;list-style:none;display:inline-flex;gap:6px;align-items:center}
+details.intro summary::-webkit-details-marker{display:none}
+details.intro summary::before{content:"?";display:inline-grid;place-items:center;width:16px;height:16px;border:1px solid currentColor;border-radius:50%;font-size:.66rem}
+details.intro[open] p{margin-top:6px;max-width:72ch}
+/* bloques desplegables */
+.blk{border:1px solid var(--line);background:rgba(7,12,9,.18);margin-top:12px}
+.blk>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;padding:14px 16px;font-size:1rem;color:var(--beige)}
+.blk>summary::-webkit-details-marker{display:none}
+.blk>summary i{width:8px;height:8px;border-right:1.5px solid var(--gold);border-bottom:1.5px solid var(--gold);transform:rotate(45deg);transition:transform .2s}
+.blk[open]>summary i{transform:rotate(-135deg)}
+.blk>summary:hover{background:rgba(201,164,92,.04)}
+.blk-b{padding:0 16px 16px}
+/* selector de vista */
+.seg{display:inline-flex;border:1px solid var(--line-2);padding:3px;gap:3px;background:rgba(7,12,9,.3)}
+.seg button{background:none;border:0;color:var(--dim);padding:7px 16px;font-size:.84rem}
+.seg button[aria-selected=true]{background:var(--gold);color:#13241b;font-weight:600}
+.rs-h{align-items:center}
+/* vista sencilla */
+.rs-hero{border:1px solid var(--line-2);background:linear-gradient(135deg,rgba(20,49,38,.7),rgba(14,34,25,.5));padding:20px 22px;display:grid;gap:18px}
+.rs-hero.ok{border-color:rgba(127,199,154,.55)}.rs-hero.bad{border-color:rgba(226,118,111,.55)}.rs-hero.warn{border-color:rgba(217,178,95,.55)}
+.rs-msg{display:flex;gap:14px;align-items:center}
+.rs-ico{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;flex:none;font-weight:700;font-size:1.2rem;background:rgba(233,220,195,.1);color:var(--beige)}
+.ok .rs-ico{background:var(--ok);color:#10271c}.bad .rs-ico{background:var(--bad);color:#2a0f0c}.warn .rs-ico{background:var(--warn);color:#2a200c}
+.rs-msg b{display:block;font-size:1.35rem;color:var(--beige);font-weight:600}.rs-msg small{color:var(--dim);font-size:.9rem}
+.rs-bl-t{position:relative;height:18px;background:rgba(233,220,195,.08);border-radius:4px}
+.rs-bl-t i{position:absolute;left:0;top:0;bottom:0;border-radius:4px}
+.rs-bl-t i.pr{background:repeating-linear-gradient(135deg,rgba(201,164,92,.45) 0 6px,rgba(201,164,92,.22) 6px 12px)}
+.rs-bl-t i.v{background:var(--gold);box-shadow:2px 0 0 var(--panel)}
+.rs-bl-t b.eq{position:absolute;top:-6px;bottom:-6px;width:3px;margin-left:-1.5px;background:var(--beige);border-radius:2px}
+.rs-bl-l{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px;font-size:.82rem;color:var(--dim)}
+.rs-bl-l b{color:var(--beige);font-weight:600;margin-left:4px}
+.rs-bl-l i{display:inline-block;width:12px;height:10px;margin-right:6px;vertical-align:-1px;border-radius:2px}
+.rs-bl-l i.v{background:var(--gold)}.rs-bl-l i.pr{background:repeating-linear-gradient(135deg,rgba(201,164,92,.5) 0 3px,rgba(201,164,92,.2) 3px 6px)}.rs-bl-l i.eq{width:3px;background:var(--beige)}
+.rs-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+@media (max-width:900px){.rs-tiles{grid-template-columns:1fr 1fr}}
+.rs-t{border:1px solid var(--line);background:var(--panel);padding:14px 16px;display:grid;gap:6px;border-top:3px solid var(--line-2)}
+.rs-t.ok{border-top-color:var(--ok)}.rs-t.warn{border-top-color:var(--warn)}.rs-t.bad{border-top-color:var(--bad)}
+.rs-t span{font-family:var(--f-mono);font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.rs-t b{font-size:1.5rem;font-weight:600;color:var(--beige);font-variant-numeric:tabular-nums}
+.rs-t small{color:var(--mute);font-size:.78rem}
+.rs-t.ok small{color:var(--ok)}.rs-t.bad small{color:var(--bad)}
+.rs-mini{height:4px;background:rgba(233,220,195,.08);border-radius:2px}.rs-mini i{display:block;height:100%;background:var(--gold);border-radius:2px}
+.rs-g{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;margin-top:14px;align-items:start}
+@media (max-width:980px){.rs-g{grid-template-columns:1fr}}
+.rs-seg{display:flex;gap:2px;height:22px;border-radius:4px;overflow:hidden}
+.rs-seg i{min-width:4px}
+.rs-seg i.ok,.rs-leg i.ok{background:var(--ok)}.rs-seg i.warn,.rs-leg i.warn{background:var(--warn)}.rs-seg i.bad,.rs-leg i.bad{background:var(--bad)}
+.rs-seg i.mute,.rs-leg i.mute{background:repeating-linear-gradient(45deg,rgba(233,220,195,.32) 0 4px,rgba(233,220,195,.12) 4px 8px)}
+.rs-leg{list-style:none;margin:10px 0;padding:0;display:grid;gap:6px}
+.rs-leg li{display:grid;grid-template-columns:14px 1fr auto;gap:8px;align-items:center;font-size:.86rem;color:var(--dim)}
+.rs-leg i{width:12px;height:12px;border-radius:2px}.rs-leg b{color:var(--beige);font-variant-numeric:tabular-nums}
+.rs-hb{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.rs-hb li{display:grid;grid-template-columns:minmax(90px,38%) 1fr auto;gap:10px;align-items:center;font-size:.86rem;cursor:pointer}
+.rs-hb .n{color:var(--beige);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rs-hb .b{height:10px;background:rgba(233,220,195,.06);border-radius:2px}.rs-hb .b i{display:block;height:100%;background:var(--gold);border-radius:0 4px 4px 0}
+.rs-hb li:hover .b i{background:var(--gold-hi)}.rs-hb b{font-variant-numeric:tabular-nums;color:var(--beige);font-weight:600}
+.rs-ok{color:var(--ok);margin:0}
+.kpis{background:transparent;gap:10px;border:0}
+.kpi{border:1px solid var(--line)}
 .cafe .pp-head{display:flex;justify-content:space-between;align-items:center;gap:16px}
 .cafe .pp-head img{width:58px}
 .cafe .pp-head .t{font-family:var(--f-brand);font-weight:700;letter-spacing:.3em;color:var(--gold-hi);font-size:.9rem}
@@ -641,7 +737,7 @@ details.card summary{cursor:pointer}
     <button class="out" id="out" type="button">Salir</button>
   </div></header>
   <div class="shell">
-    <nav class="tabs" role="tablist" id="tabs"><div class="ng">Inicio</div><button role="tab" data-t="resumen" aria-selected="true"><b>Resumen</b><small>Cómo va el negocio y qué atender</small></button><div class="ng">Dinero</div><button role="tab" data-t="renta" aria-selected="false"><b>Rentabilidad</b><small>Dónde se gana y dónde se pierde</small></button><button role="tab" data-t="ventas" aria-selected="false"><b>Ventas y cierres</b><small>Subir reportes de MOZZO</small></button><button role="tab" data-t="tablero" aria-selected="false"><b>Tablero</b><small>Visitas, interés y ventas por hora</small></button><div class="ng">Cocina</div><button role="tab" data-t="recetas" aria-selected="false"><b>Recetas</b><small>Preparación, chef y aprobaciones</small></button><button role="tab" data-t="fichas" aria-selected="false"><b>Fichas técnicas</b><small>Hoja estándar para imprimir</small></button><button role="tab" data-t="cruce" aria-selected="false"><b>Armar recetas</b><small>Bodega × menú: solo pones los gramos</small></button><button role="tab" data-t="facturas" aria-selected="false"><b>Facturas de compra</b><small>Precios reales y ajustes con aprobación</small></button><button role="tab" data-t="productos" aria-selected="false"><b>Costos y precios</b><small>Cuánto cuesta y cuánto deja cada producto</small></button><button role="tab" data-t="bodega" aria-selected="false"><b>Bodega</b><small>Insumos, compras y existencias</small></button><button role="tab" data-t="repo" aria-selected="false"><b>Repostería</b><small>Pedidos y entregas con la repostera</small></button><div class="ng">Personas</div><button role="tab" data-t="equipo" aria-selected="false"><b>Equipo</b><small>Horas, productividad y 10 %</small></button><div class="ng">Ayuda</div><button role="tab" data-t="asesor" aria-selected="false"><b>Asesor IA</b><small>Plan de acción</small></button><button role="tab" data-t="guia" aria-selected="false"><b>Guía</b><small>Cómo usar esta página</small></button><button role="tab" data-t="config" aria-selected="false"><b>Configuración</b><small>Gastos, metas y piloto</small></button></nav>
+    <nav class="tabs" role="tablist" id="tabs"><div class="ng">Inicio</div><button role="tab" data-t="resumen" aria-selected="true"><b>Resumen</b><small>Cómo va el negocio y qué atender</small></button><div class="ng">Dinero</div><button role="tab" data-t="renta" aria-selected="false"><b>Rentabilidad</b><small>Dónde se gana y dónde se pierde</small></button><button role="tab" data-t="ventas" aria-selected="false"><b>Ventas y cierres</b><small>Subir reportes de MOZZO</small></button><button role="tab" data-t="tablero" aria-selected="false"><b>Tablero</b><small>Visitas, interés y ventas por hora</small></button><div class="ng">Cocina</div><button role="tab" data-t="recetas" aria-selected="false"><b>Recetas</b><small>Preparación, chef y aprobaciones</small></button><button role="tab" data-t="fichas" aria-selected="false"><b>Fichas técnicas</b><small>Hoja estándar para imprimir</small></button><button role="tab" data-t="recetario" aria-selected="false"><b>Recetario</b><small>Ingredientes, pasos y ficha de cada receta</small></button><button role="tab" data-t="cruce" aria-selected="false"><b>Armar recetas</b><small>Platos nuevos, gramos y precio justo</small></button><button role="tab" data-t="facturas" aria-selected="false"><b>Facturas de compra</b><small>Precios reales y ajustes con aprobación</small></button><button role="tab" data-t="productos" aria-selected="false"><b>Costos y precios</b><small>Cuánto cuesta y cuánto deja cada producto</small></button><button role="tab" data-t="bodega" aria-selected="false"><b>Bodega</b><small>Insumos, compras y existencias</small></button><button role="tab" data-t="repo" aria-selected="false"><b>Repostería</b><small>Pedidos y entregas con la repostera</small></button><div class="ng">Personas</div><button role="tab" data-t="equipo" aria-selected="false"><b>Equipo</b><small>Horas, productividad y 10 %</small></button><div class="ng">Ayuda</div><button role="tab" data-t="asesor" aria-selected="false"><b>Asesor IA</b><small>Plan de acción</small></button><button role="tab" data-t="guia" aria-selected="false"><b>Guía</b><small>Cómo usar esta página</small></button><button role="tab" data-t="config" aria-selected="false"><b>Configuración</b><small>Gastos, metas y piloto</small></button></nav>
     <main>
       <div id="banner"></div>
       <section data-s="resumen" id="sResumen"></section>
@@ -685,6 +781,7 @@ details.card summary{cursor:pointer}
         <div id="recOut"></div></div></section>
       <section data-s="fichas" id="sFichas" hidden><div class="cafe">        <div class="vn-head"><div><span class="mono">Cocina</span><h2>Ficha técnica</h2><p class="adm-help">La hoja estándar de cada receta: cantidades escaladas a las porciones que necesites, preparación, montaje, conservación y alérgenos. Lista para imprimir y dejar en cocina.</p></div></div>
         <div id="fiOut"></div></div></section>
+      <section data-s="recetario" id="sRecetario" hidden></section>
       <section data-s="cruce" id="sCruce" hidden></section>
       <section data-s="facturas" id="sFacturas" hidden></section>
       <section data-s="productos" id="sProductos" hidden></section>
@@ -704,7 +801,7 @@ details.card summary{cursor:pointer}
 try{if(window.top!==window.self&&/github\.io$/.test(location.hostname))window.top.location=window.self.location;}catch(_){document.documentElement.innerHTML="";}
 /* ============ Nostro · Gestión ============ */
 const API="https://script.google.com/macros/s/AKfycbwGoYAUA_RRtJNTi0kPoU_jWFRt3bEOj633M0gIeC9UFkt8BgQdU9H6OUYWPypwny6Kmg/exec";
-const VERSION_MIN="2026-12-03";
+const VERSION_MIN="2026-12-04";
 const MENU_BASE=[{"id":"desayunos--gallo-pinto-nostro","n":"Gallo Pinto Nostro","cat":"Desayunos","w":"cocina","p":5650,"v":null,"d":"Pinto con chicharrón, tomates cherry, queso fresco, tortilla casera, chorizo al grill, plátano maduro y dos huevos escalfados en salsa turca.","t":"Firma Nostro, contundente"},{"id":"desayunos--burrito-pinto","n":"Burrito Pinto","cat":"Desayunos","w":"cocina","p":3950,"v":null,"d":"Pinto tradicional, huevo, salchichón y plátano, envuelto en tortilla de harina a la plancha.","t":"contundente"},{"id":"desayunos--queso-pinto","n":"Queso Pinto","cat":"Desayunos","w":"cocina","p":3870,"v":null,"d":"Pinto tradicional envuelto en una costra de queso mozzarella, con tortilla casera.","t":""},{"id":"desayunos--gallo-pinto-campesino","n":"Gallo Pinto Campesino","cat":"Desayunos","w":"cocina","p":3575,"v":null,"d":"Pinto tradicional, queso fresco, tortilla casera, plátano maduro y un huevo revuelto o frito.","t":"ligero"},{"id":"desayunos--huevos-rancheros","n":"Huevos Rancheros","cat":"Desayunos","w":"cocina","p":4675,"v":null,"d":"Dos huevos en salsa de tomates naturales con especias de la casa y trocitos de pollo. Con tortillas palmeadas y plátano.","t":"picante"},{"id":"desayunos--bacon-maple","n":"Bacon Maple","cat":"Desayunos","w":"cocina","p":3785,"v":null,"d":"Bacon crocante, huevos revueltos, mantequilla de maple, bañado en almíbar de agave.","t":"dulce"},{"id":"sandwiches--carne","n":"Carne","cat":"Sándwiches","w":"cocina","p":5150,"v":null,"d":"Carne de birria, mozzarella fundido, cebolla caramelizada, hierbas, lechuga y salsa chipotle en pan chapata.","t":"picante, contundente"},{"id":"sandwiches--pollo","n":"Pollo","cat":"Sándwiches","w":"cocina","p":4975,"v":null,"d":"Pollo en crema blanca de la casa con hongos, mozzarella y perejil sobre arúgula, en pan chapata.","t":""},{"id":"sandwiches--italiano","n":"Italiano","cat":"Sándwiches","w":"cocina","p":4800,"v":null,"d":"Salami, mozzarella, parmesano y albahaca fresca en pan chapata con salsa pomodoro de la casa.","t":""},{"id":"bruschettas--bruschetta-nostro","n":"Bruschetta Nostro","cat":"Bruschettas","w":"cocina","p":3575,"v":null,"d":"Tomates cherry, albahaca y mozzarella sobre masa madre, pomodoro, crema de queso, parmesano, aceite de oliva y balsámico.","t":"Firma Nostro, ligero"},{"id":"bruschettas--bruschetta-de-jamon-serrano","n":"Bruschetta de Jamón Serrano","cat":"Bruschettas","w":"cocina","p":3475,"v":null,"d":"Jamón serrano sobre arúgula y queso en pan de masa madre horneado con hierbas.","t":"ligero"},{"id":"bruschettas--bruschetta-de-champinones","n":"Bruschetta de Champiñones","cat":"Bruschettas","w":"cocina","p":3375,"v":null,"d":"Champiñones en crema blanca con mozzarella sobre masa madre, crema de queso y parmesano.","t":"ligero"},{"id":"platos--casados-ejecutivos","n":"Casados Ejecutivos","cat":"Platos","w":"cocina","p":4650,"v":null,"d":"Arroz, frijoles refritos, ensalada, carne o pollo en salsa roja y tortillas. Dos acompañamientos y el fresco del día.","t":"contundente"},{"id":"platos--bowl-de-ensalada-de-pollo","n":"Bowl de Ensalada de Pollo","cat":"Platos","w":"cocina","p":3975,"v":null,"d":"Pollo sobre lechuga, pepino, cherry, cebolla morada, hongos, zanahoria, mozzarella, crotones y aderezo de maracuyá.","t":"ligero"},{"id":"pasta--bianca","n":"Bianca","cat":"Pasta","w":"cocina","p":5650,"v":null,"d":"Crema blanca de la casa, pollo, mozzarella, champiñones, parmesano, mantequilla, ajo y perejil.","t":"contundente"},{"id":"pasta--bolonesa","n":"Boloñesa","cat":"Pasta","w":"cocina","p":5150,"v":null,"d":"Ragú de carne molida, sofrito de tomate natural, parmesano y albahaca.","t":""},{"id":"pasta--italiana","n":"Italiana","cat":"Pasta","w":"cocina","p":4850,"v":null,"d":"Salsa pomodoro, tomate cherry, mozzarella y albahaca.","t":"ligero"},{"id":"antojitos--burrito-nostro","n":"Burrito Nostro","cat":"Antojitos","w":"cocina","p":4655,"v":null,"d":"Frijoles refritos, abundante mozzarella y pollo o res en tortilla a la plancha, con lechuga, pico de gallo, salsa de la casa y papas.","t":"Firma Nostro, contundente"},{"id":"antojitos--quesadilla","n":"Quesadilla","cat":"Antojitos","w":"cocina","p":4555,"v":null,"d":"Tortilla de harina con frijoles, queso fundido y pollo o res. Con lechuga, pico de gallo, salsas y papas.","t":""},{"id":"antojitos--chalupas","n":"Chalupas","cat":"Antojitos","w":"cocina","p":3950,"v":null,"d":"Tortilla crocante, frijoles con chicharrón, mozzarella, pollo o res, lechuga, pico de gallo y salsa de la casa.","t":""},{"id":"del-comal--fajitas-mixtas","n":"Fajitas Mixtas","cat":"Del Comal","w":"cocina","p":5985,"v":null,"d":"Res y pollo salteados al comal con pimientos y cebollas. Acompañadas de tortillas y ensalada.","t":"contundente"},{"id":"del-comal--fajitas-de-res","n":"Fajitas de Res","cat":"Del Comal","w":"cocina","p":5675,"v":null,"d":"Res salteada al comal con pimientos y cebollas. Acompañadas de tortillas y ensalada.","t":""},{"id":"del-comal--fajitas-de-pollo","n":"Fajitas de Pollo","cat":"Del Comal","w":"cocina","p":5550,"v":null,"d":"Pollo salteado al comal con pimientos y cebollas. Acompañadas de tortillas y ensalada.","t":""},{"id":"del-comal--tacos-de-birria","n":"Tacos de Birria","cat":"Del Comal","w":"cocina","p":5975,"v":null,"d":"Res mechada, queso, cebolla y cilantro, con fondo de birria y chilito de la casa.","t":"picante"},{"id":"del-comal--papa-birria","n":"Papa Birria","cat":"Del Comal","w":"cocina","p":5850,"v":null,"d":"Papas con carne de birria, mozzarella, salsa cheddar, pico de gallo, lechuga y salsas de la casa.","t":"contundente"},{"id":"del-comal--papas-supremas","n":"Papas Supremas","cat":"Del Comal","w":"cocina","p":5475,"v":null,"d":"Papas con res molida, salsa cheddar, parmesano, mozzarella, pico de gallo y lechuga.","t":"contundente"},{"id":"hamburguesas--doble","n":"Doble","cat":"Hamburguesas","w":"cocina","p":5950,"v":null,"d":"Doble torta artesanal de res, jamón, jalea de tocineta, pepinillos dulces, doble queso, mozzarella fundido y aderezo de tocineta.","t":"contundente"},{"id":"hamburguesas--pollo","n":"Pollo","cat":"Hamburguesas","w":"cocina","p":5875,"v":null,"d":"Milanesa de pollo, mozzarella, tocineta, salsa cheddar, cebolla, lechuga, tomate y aderezo de la casa.","t":""},{"id":"hamburguesas--clasica","n":"Clásica","cat":"Hamburguesas","w":"cocina","p":4150,"v":null,"d":"Torta artesanal de res, jamón, cheddar, mozzarella, aguacate, cebolla caramelizada, lechuga y tomate.","t":""},{"id":"menu-de-ninos--hamburguesa-junior","n":"Hamburguesa Junior","cat":"Menú de Niños","w":"cocina","p":2650,"v":null,"d":"Torta de res, cheddar y salsas, con papas a la francesa.","t":"niños"},{"id":"menu-de-ninos--mini-papas","n":"Mini Papas","cat":"Menú de Niños","w":"cocina","p":1875,"v":null,"d":"Papas fritas pequeñas con salsa de queso cheddar.","t":"niños"},{"id":"menu-de-ninos--mini-gallo-pinto","n":"Mini Gallo Pinto","cat":"Menú de Niños","w":"cocina","p":1745,"v":null,"d":"Gallo pinto pequeño con un huevo picado.","t":"niños"},{"id":"menu-de-ninos--club-sandwich","n":"Club Sándwich","cat":"Menú de Niños","w":"cocina","p":1685,"v":null,"d":"Jamón y cheddar derretido, lechuga y tomate en pan cuadrado artesanal.","t":"niños"},{"id":"reposteria--tostada-francesa-nostro","n":"Tostada Francesa Nostro","cat":"Repostería","w":"cocina","p":3775,"v":null,"d":"Pan artesano dorado en mantequilla y canela, agave, mascarpone clásico y de frutos rojos, banano caramelizado, fresa, crema de avellanas y chantilly.","t":"Firma Nostro, dulce"},{"id":"reposteria--pasteles-de-la-semana","n":"Pasteles de la Semana","cat":"Repostería","w":"cocina","p":3000,"v":null,"d":"Pregunta por la selección de esta semana.","t":"dulce"},{"id":"reposteria--torta-chilena","n":"Torta Chilena","cat":"Repostería","w":"cocina","p":2875,"v":null,"d":"Clásica de capas.","t":"dulce"},{"id":"reposteria--tartaletas-dulces-2-und","n":"Tartaletas dulces (2 und.)","cat":"Repostería","w":"cocina","p":2350,"v":null,"d":"Con helado, crema batida, crema pastelera, manzana canela o mascarpone.","t":"dulce"},{"id":"reposteria--empanaditas","n":"Empanaditas","cat":"Repostería","w":"cocina","p":0,"v":[["Precio",1350],["Precio",1650]],"d":"Carne, tocineta o pollo. Opcional: ensalada de la casa.","t":""},{"id":"reposteria--tartaletas-saladas","n":"Tartaletas Saladas","cat":"Repostería","w":"cocina","p":2350,"v":null,"d":"Carne o pollo con mozzarella fundido y especias, con ensalada de la casa.","t":""},{"id":"reposteria--bizcocho","n":"Bizcocho","cat":"Repostería","w":"cocina","p":700,"v":null,"d":"Maíz cascado con queso.","t":"ligero"},{"id":"a-base-de-espresso--espresso","n":"Espresso","cat":"A base de espresso","w":"bebidas","p":0,"v":[["8 oz",1200],["12 oz",1800]],"d":"Shot concentrado de café, base de la barra.","t":"con café"},{"id":"a-base-de-espresso--ristretto","n":"Ristretto","cat":"A base de espresso","w":"bebidas","p":1200,"v":null,"d":"Espresso corto y más concentrado.","t":"con café"},{"id":"a-base-de-espresso--americano","n":"Americano","cat":"A base de espresso","w":"bebidas","p":0,"v":[["8 oz",1200],["12 oz",1800]],"d":"Espresso diluido en agua caliente.","t":"con café"},{"id":"a-base-de-espresso--cortado","n":"Cortado","cat":"A base de espresso","w":"bebidas","p":2150,"v":null,"d":"Doble espresso suavizado con leche cremada en partes iguales.","t":"con café"},{"id":"a-base-de-espresso--macchiato","n":"Macchiato","cat":"A base de espresso","w":"bebidas","p":1650,"v":null,"d":"Espresso manchado con una nube de espuma de leche.","t":"con café"},{"id":"a-base-de-espresso--bombon","n":"Bombón","cat":"A base de espresso","w":"bebidas","p":2250,"v":null,"d":"Espresso sobre leche condensada, en capas iguales.","t":"con café, dulce"},{"id":"a-base-de-espresso--affogato","n":"Affogato","cat":"A base de espresso","w":"bebidas","p":2475,"v":null,"d":"Helado de vainilla ahogado en espresso.","t":"con café, dulce"},{"id":"a-base-de-espresso--latte","n":"Latte","cat":"A base de espresso","w":"bebidas","p":0,"v":[["8 oz",1750],["12 oz",2150]],"d":"Espresso con abundante leche cremada.","t":"con café"},{"id":"a-base-de-espresso--cappuccino","n":"Cappuccino","cat":"A base de espresso","w":"bebidas","p":0,"v":[["8 oz",1800],["12 oz",2400]],"d":"Espresso, leche cremada y espuma en partes iguales.","t":"con café"},{"id":"a-base-de-espresso--mocaccino","n":"Mocaccino","cat":"A base de espresso","w":"bebidas","p":0,"v":[["8 oz",2100],["12 oz",2500]],"d":"Espresso, chocolate y leche cremada.","t":"con café, dulce"},{"id":"a-base-de-espresso--dirty-chai","n":"Dirty Chai","cat":"A base de espresso","w":"bebidas","p":0,"v":[["Peq.",2350],["Grande",3000]],"d":"Chai latte con un shot de espresso.","t":"con café"},{"id":"metodos-de-filtrado--v60","n":"V60","cat":"Métodos de filtrado","w":"bebidas","p":2500,"v":null,"d":"Filtrado por goteo manual, taza limpia y aromática.","t":"con café"},{"id":"metodos-de-filtrado--chemex","n":"Chemex","cat":"Métodos de filtrado","w":"bebidas","p":3500,"v":null,"d":"Filtrado de inmersión lenta, cuerpo suave. Sirve 2.","t":"con café"},{"id":"metodos-de-filtrado--prensa-francesa","n":"Prensa Francesa","cat":"Métodos de filtrado","w":"bebidas","p":0,"v":[["Peq.",2500],["Grande",3500]],"d":"Inmersión con filtro metálico, cuerpo más intenso.","t":"con café"},{"id":"otras-bebidas-calientes--cafe-con-leche","n":"Café con Leche","cat":"Otras bebidas calientes","w":"bebidas","p":0,"v":[["8 oz",1500],["12 oz",1700]],"d":"Café de filtrado con leche caliente.","t":"con café"},{"id":"otras-bebidas-calientes--chai-latte","n":"Chai Latte","cat":"Otras bebidas calientes","w":"bebidas","p":0,"v":[["8 oz",1900],["12 oz",2300]],"d":"Té chai especiado con leche cremada.","t":""},{"id":"otras-bebidas-calientes--chocolate-caliente","n":"Chocolate Caliente","cat":"Otras bebidas calientes","w":"bebidas","p":0,"v":[["8 oz",1800],["12 oz",2200]],"d":"Chocolate fundido con leche caliente.","t":"dulce"},{"id":"otras-bebidas-calientes--agua-dulce","n":"Agua Dulce","cat":"Otras bebidas calientes","w":"bebidas","p":0,"v":[["8 oz",1200],["12 oz",1400]],"d":"Tapa de dulce en agua caliente.","t":"dulce"},{"id":"otras-bebidas-calientes--agua-dulce-con-leche","n":"Agua Dulce con Leche","cat":"Otras bebidas calientes","w":"bebidas","p":0,"v":[["8 oz",1400],["12 oz",1600]],"d":"Tapa de dulce con leche caliente.","t":"dulce"},{"id":"otras-bebidas-calientes--te-en-prensa-o-tetera","n":"Té en prensa o tetera","cat":"Otras bebidas calientes","w":"bebidas","p":1550,"v":null,"d":"Selección de té e infusiones.","t":"ligero"},{"id":"bebidas-frias-especiales--frappe","n":"Frappé","cat":"Bebidas frías especiales","w":"bebidas","p":2650,"v":null,"d":"Café frío batido con hielo y leche.","t":"frío, con café"},{"id":"bebidas-frias-especiales--ice-caramel","n":"Ice Caramel","cat":"Bebidas frías especiales","w":"bebidas","p":2650,"v":null,"d":"Espresso frío, leche y caramelo sobre hielo.","t":"frío, con café, dulce"},{"id":"bebidas-frias-especiales--chai-latte-frio","n":"Chai Latte Frío","cat":"Bebidas frías especiales","w":"bebidas","p":2650,"v":null,"d":"Té chai especiado con leche fría.","t":"frío"},{"id":"bebidas-frias-especiales--chocolate-frio","n":"Chocolate Frío","cat":"Bebidas frías especiales","w":"bebidas","p":2550,"v":null,"d":"Chocolate con leche fría sobre hielo.","t":"frío, dulce"},{"id":"milkshakes-y-smoothies--milkshake","n":"Milkshake","cat":"Milkshakes y Smoothies","w":"bebidas","p":3350,"v":null,"d":"Mora, fresa, chocolate, piña colada, coco, sandía, frutos rojos o café.","t":"frío, dulce"},{"id":"milkshakes-y-smoothies--smoothie-en-leche","n":"Smoothie en leche","cat":"Milkshakes y Smoothies","w":"bebidas","p":2600,"v":null,"d":"Frutas naturales batidas con leche.","t":"frío"},{"id":"milkshakes-y-smoothies--smoothie-en-agua","n":"Smoothie en agua","cat":"Milkshakes y Smoothies","w":"bebidas","p":2300,"v":null,"d":"Frutas naturales batidas con agua.","t":"frío, ligero"},{"id":"bebidas-de-la-casa--jugo-de-naranja-natural","n":"Jugo de naranja natural","cat":"Bebidas de la casa","w":"bebidas","p":1950,"v":null,"d":"Recién exprimido.","t":"frío, ligero"},{"id":"bebidas-de-la-casa--jamaica-con-jengibre","n":"Jamaica con jengibre","cat":"Bebidas de la casa","w":"bebidas","p":1850,"v":null,"d":"Infusión de flor de jamaica con jengibre.","t":"frío, ligero"},{"id":"bebidas-de-la-casa--te-frio","n":"Té frío","cat":"Bebidas de la casa","w":"bebidas","p":1350,"v":null,"d":"Té frío de la casa.","t":"frío, ligero"},{"id":"sodas-italianas--frutos-rojos","n":"Frutos rojos","cat":"Sodas italianas","w":"bebidas","p":2450,"v":null,"d":"Soda italiana de frutos rojos.","t":"frío"},{"id":"sodas-italianas--maracuya","n":"Maracuyá","cat":"Sodas italianas","w":"bebidas","p":2450,"v":null,"d":"Soda italiana de maracuyá.","t":"frío"},{"id":"sodas-italianas--quinadita-de-naranja","n":"Quinadita de naranja","cat":"Sodas italianas","w":"bebidas","p":2650,"v":null,"d":"Agua quinada con naranja.","t":"frío"},{"id":"gaseosas--coca-cola-regular-o-cero","n":"Coca-Cola regular o cero","cat":"Gaseosas","w":"bebidas","p":1850,"v":null,"d":"","t":"frío"},{"id":"gaseosas--ginger-ale","n":"Ginger Ale","cat":"Gaseosas","w":"bebidas","p":1850,"v":null,"d":"","t":"frío"},{"id":"gaseosas--soda","n":"Soda","cat":"Gaseosas","w":"bebidas","p":1850,"v":null,"d":"","t":"frío"},{"id":"gaseosas--fanta-kolita-o-uva","n":"Fanta Kolita o Uva","cat":"Gaseosas","w":"bebidas","p":1850,"v":null,"d":"","t":"frío"},{"id":"gaseosas--agua-quinada","n":"Agua quinada","cat":"Gaseosas","w":"bebidas","p":1850,"v":null,"d":"En lata.","t":"frío"}];
 const TK="nostro-gestion";
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -759,19 +856,21 @@ const recDe=(n,excl)=>{const k=norm(n);return D.recetas.find(r=>r.id!==excl&&nor
 function costoLinea(i,self,depth){
   if(!i.n)return{ok:true,c:0};
   if(!(+i.c))return{ok:false,motivo:"sin cantidad",c:0};
-  const b=U[i.u]||["g",1],x=insDe(i.n);
-  if(x){const cb=costoBase(x);if(cb==null)return{ok:false,motivo:"sin precio en Bodega",x};
+  const b=U[i.u]||["g",1],x=insDe(i.n),r=recDe(i.n,self),cb=x?costoBase(x):null;
+  if(x&&(cb!=null||!r)){if(cb==null)return{ok:false,motivo:"sin precio en Bodega",x};
     if(b[0]!==x.unidad)return{ok:false,motivo:`en Bodega se mide en ${x.unidad}`,x};
     return{ok:true,c:i.c*b[1]*cb,x,cb};}
-  const r=recDe(i.n,self);
-  if(r&&(depth||0)<3){if(b[0]!=="u")return{ok:false,motivo:"usa «porción» para preparaciones",sub:r};
-    const k=costoProd(r,(depth||0)+1);if(!k.completo)return{ok:false,motivo:"la preparación tiene ingredientes sin costo",sub:r};
+  if(r&&(depth||0)<3){const k=costoProd(r,(depth||0)+1);if(!k.completo)return{ok:false,motivo:"la preparación tiene ingredientes sin costo",sub:r};
+    const pr=r.producto||{},rb=U[pr.rindeU]||null;
+    if(b[0]!=="u"&&+pr.rinde&&rb&&rb[0]===b[0])return{ok:true,c:i.c*b[1]/(+pr.rinde*rb[1])*k.total,sub:r};
+    if(b[0]!=="u")return{ok:false,motivo:rb&&+pr.rinde?`la preparación rinde en ${U_NOM[pr.rindeU]||pr.rindeU}: usa esa unidad`:"indica cuánto rinde la preparación (g o ml) o usa «porción»",sub:r};
     return{ok:true,c:k.porcion*i.c*b[1],sub:r};}
   return{ok:false,motivo:"no está en Bodega"};
 }
 function costoProd(r,depth){let t=0;const falt=[];(r.ingredientes||[]).forEach(i=>{const l=costoLinea(i,r.id,depth);if(l.ok)t+=l.c;else if(i.n)falt.push(i.n);});
   const f=esMaq(r)?1+(+(r.producto.merma)||0)/100:1;t*=f;
-  return{total:t,porcion:t/(r.porciones||1),falt,merma:f>1?(f-1)*100:0,completo:!falt.length&&(r.ingredientes||[]).some(i=>i.n)};}
+  const emp=+((r.producto||{}).empaque)||0;
+  return{total:t,porcion:t/(r.porciones||1)+emp,empaque:emp,falt,merma:f>1?(f-1)*100:0,completo:!falt.length&&(r.ingredientes||[]).some(i=>i.n)};}
 function costoMin(){if(!D)return 0;const G=D.gastos.reduce((a,g)=>a+(+g.monto||0),0),h=D.cfg.horasMes||Math.round(horasSemana()*30.44/7);return h?G/h/60:0;}
 const menuDe=id=>MENU().find(m=>m.id===id);
 function precioTxt(t){const partes=String(t||"").split(/[,;]/).map(x=>x.trim()).filter(Boolean),vs=partes.map(x=>{const m=/^(.*?)[:=]\s*₡?\s*([\d.\s]+)$/.exec(x);return m?[m[1].trim(),+m[2].replace(/[.\s]/g,"")]:null;});
@@ -821,17 +920,18 @@ function ventasMes(K){const pre=K.hoy.slice(0,7);const L=Object.entries(D.ventas
 function mostrarApp(){$("#login").hidden=true;$("#app").hidden=false;}
 function salir(){const t=tok();if(t&&!DEMO)api({accion:"admin_salir",token:t}).catch(()=>{});try{sessionStorage.removeItem(TK);sessionStorage.removeItem(TK+"-rol");}catch(_){}document.body.classList.remove("rol-chef");DEMO=false;D=null;$("#app").hidden=true;$("#login").hidden=false;}
 function irA(t){if(ROL()==="chef"&&!["recetas","fichas","guia"].includes(t))t="recetas";TAB=t;$$("#tabs [data-t]").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===t));$$("main section[data-s]").forEach(s=>s.hidden=s.dataset.s!==t);
-  if(location.hash!=="#"+t)history.replaceState(null,"","#"+t);render();window.scrollTo({top:0});}
-const TABS=["resumen","renta","ventas","tablero","recetas","fichas","cruce","facturas","productos","bodega","repo","equipo","asesor","guia","config"];
+  try{if(location.hash!=="#"+t)history.replaceState(null,"","#"+t);}catch(_){} // en vistas previas (iframe) no se puede cambiar la dirección; no pasa nada
+  render();window.scrollTo({top:0});}
+const TABS=["resumen","renta","ventas","tablero","recetas","fichas","recetario","cruce","facturas","productos","bodega","repo","equipo","asesor","guia","config"];
 function render(){if(!D)return;({resumen:rResumen,renta:rRenta,ventas:()=>{CAFE.vnCargas();CAFE.ciLoad();CAFE.meLoad();},tablero:()=>CAFE.tbLoad(),recetas:()=>CAFE.recLoad(),fichas:()=>CAFE.fiLoad(),
-  equipo:()=>{rEquipo();CAFE.eqLoad(true);},productos:rProductos,cruce:rCruce,facturas:rFacturas,bodega:rBodega,repo:rRepo,asesor:rAsesor,guia:rGuia,config:rConfig})[TAB]();}
+  equipo:()=>{rEquipo();CAFE.eqLoad(true);},productos:rProductos,recetario:rRecetario,cruce:rCruce,facturas:rFacturas,bodega:rBodega,repo:rRepo,asesor:rAsesor,guia:rGuia,config:rConfig})[TAB]();}
 $("#tabs").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(b){st.ed=null;st.edIns=null;st.compra=null;document.body.classList.remove("menu-on");irA(b.dataset.t);}});
 $("#menuB").onclick=()=>{const on=document.body.classList.toggle("menu-on");$("#menuB").setAttribute("aria-expanded",on);};
 const ROL=()=>{try{return sessionStorage.getItem(TK+"-rol")||"admin";}catch(_){return "admin";}};
 $("#out").onclick=salir;
 
 /* ================= RESUMEN ================= */
-function rResumen(){
+function datosResumen(){
   const K=calc(),V=ventasMes(K),A=D.recetas.map(r=>({r,a:analiza(r)})),hay=Object.keys(D.ventas).length>0;
   const util=V.proy*(1-K.fc/100)-K.G,avance=K.eq?V.v/K.eq*100:0;
   const mesN=MES[K.mo];
@@ -855,26 +955,27 @@ function rResumen(){
   if(bajos.length)alertas.push(["",`<b>${bajos.length} ${bajos.length===1?"insumo está":"insumos están"} en el mínimo:</b> ${bajos.slice(0,6).map(x=>esc(x.nombre)).join(", ")}.`,"bodega","Ver Bodega"]);
   if(!alertas.length)alertas.push(["ok","<b>Todo en orden.</b> No hay alertas por ahora.",null]);
   const top=A.filter(x=>x.a.completo&&x.a.precio).sort((a,b)=>b.a.gan-a.a.gan);
-  $("#sResumen").innerHTML=`<div class="sec-h"><div><span class="mono">Salud del negocio · ${mesN} ${K.y}</span><h2>Resumen</h2><p>Lo que entra, lo que cuesta abrir y lo que queda. Las ventas vienen de los cierres de MOZZO que subes en «Ventas y cierres».</p></div></div>
-  <div class="kpis">
+  return{K,V,A,hay,util,avance,mesN,alertas,top,sinRec};
+}
+function detalleHtml(R){const {K,V,A,hay,util,avance,mesN,alertas,top}=R;
+  return `${blk("ind","Indicadores del mes",`<div class="kpis">
     <div class="kpi"><span>Ventas del mes</span><b>${hay?C(V.v):"—"}</b><small>${V.dv} ${V.dv===1?"día":"días"} con ventas${V.dv?" · prom. "+C(V.prom):""}</small></div>
     <div class="kpi"><span>Proyección del mes</span><b>${V.dv?C(V.proy):"—"}</b><small>${K.dias} días abiertos en ${mesN}</small></div>
     <div class="kpi ${K.G?"":"warn"}"><span>Punto de equilibrio</span><b>${K.G?C(K.eq):"—"}</b><small>${K.G?"meta "+C(K.metaDia)+" por día":"configura los gastos"}</small></div>
     <div class="kpi ${!V.dv||!K.G?"":util>=0?"ok":"bad"}"><span>Utilidad estimada</span><b>${V.dv&&K.G?C(util):"—"}</b><small>${K.G&&V.dv?P(avance)+" del equilibrio ya vendido":"proyección − insumos − gastos"}</small></div>
     <div class="kpi"><span>Costo de insumos</span><b>${P(K.fc)}</b><small>${K.fcReal?"promedio de tus productos":"objetivo (aún sin productos)"}</small></div>
     <div class="kpi"><span>Costo por minuto abierto</span><b>${K.G?C2(K.costoMin):"—"}</b><small>${K.G?C(K.costoHora)+" por hora":"configura los gastos"}</small></div>
-  </div>
-  ${pilotoHtml()}
-  <div class="cols">${rutinaHtml()}<div class="grid">${semanaHtml()}</div></div>
-  <div class="cols">
+  </div>`,true)}
+  ${blk("pil","Piloto automático: diagnóstico y precios",pilotoHtml())}
+  ${blk("rut","Rutina y semana",`<div class="cols" style="margin-top:0">${rutinaHtml()}<div class="grid">${semanaHtml()}</div></div>`)}
+  ${blk("ven","Ventas por día y qué atender",`<div class="cols" style="margin-top:0">
     <div class="card"><h3>Ventas por día <small>últimos 30 días</small></h3>${hay?grafico(K):`<div class="empty">Todavía no hay cierres de MOZZO cargados. Súbelos en <b>Ventas y cierres</b>.</div>`}</div>
     <div class="card"><h3>Qué atender <small>${alertas.length}</small></h3><ul class="alerts">${alertas.map(([c,t,tab,l])=>`<li class="${c}"><span>${t}</span>${tab?`<button type="button" class="link" data-go="${tab}">${l} →</button>`:""}</li>`).join("")}</ul></div>
-  </div>
-  <div class="cols">
+  </div>`,true)}
+  ${blk("pro","Productos que más dejan y simulador",`<div class="cols" style="margin-top:0">
     <div class="card"><h3>Los que más te dejan <small>ganancia por unidad</small></h3>${top.length?`<div class="tw"><table class="t"><thead><tr><th>Producto</th><th class="n">Precio</th><th class="n">Costo</th><th class="n">Ganancia</th><th class="n">Margen</th></tr></thead><tbody>${top.slice(0,8).map(x=>`<tr class="click" data-ped="${esc(x.r.id)}"><td>${esc(x.r.nombre)}</td><td class="n">${C(x.a.precio)}</td><td class="n">${C(x.a.directo)}</td><td class="n"><b>${C(x.a.gan)}</b></td><td class="n">${P(x.a.margen)}</td></tr>`).join("")}</tbody></table></div><p class="note">Recomienda y pon a la vista los de arriba: cada venta de esos aporta más para cubrir los gastos.</p>`:`<div class="empty">Cuando tus productos tengan costo y precio, aquí verás cuáles te dejan más.</div>`}</div>
     <div class="card"><h3>Simulador <small>¿qué pasa si…?</small></h3>${K.G&&V.dv?simulador(K,V):`<p class="note">Con gastos configurados y ventas del mes, aquí puedes probar subir precios, bajar costos o vender más y ver la utilidad.</p>`}</div>
-  </div>`;
-  if(hay)ligarGrafico();
+  </div>`)}`;
 }
 function alzas(){const por={};D.compras.slice().sort((a,b)=>a.fecha.localeCompare(b.fecha)).forEach(c=>{const b=U[c.unidad]||["g",1];const v=c.precio/(c.cantidad*b[1]);(por[norm(c.insumo)]=por[norm(c.insumo)]||{n:c.insumo,v:[]}).v.push({v,f:c.fecha});});
   const lim=new Date(Date.now()-45*864e5).toISOString().slice(0,10);
@@ -1252,7 +1353,7 @@ function recetaDeVenta(nombre){const k=norm(nombre);let r=D.recetas.find(r=>norm
 function consumoVentas(){const hechas=new Set(D.descontadas||[]),fechas=Object.keys(D.ventasProd||{}).filter(f=>!hechas.has(f)).sort();
   const tot={},sinRec={};let prods=0;
   fechas.forEach(f=>Object.entries(D.ventasProd[f]).forEach(([p,q])=>{const r=recetaDeVenta(p);if(!r||esMaq(r)){if(!r)sinRec[p]=(sinRec[p]||0)+q;return;}prods+=q;const f2=q/(r.porciones||1);
-    r.ingredientes.forEach(i=>{const x=insDe(i.n),b=U[i.u]||["g",1];if(!x||!i.c||x.unidad!==b[0])return;tot[x.nombre]=(tot[x.nombre]||0)+i.c*b[1]*f2;});}));
+    explota(r,f2,tot,null);}));
   return{fechas,tot,sinRec,prods};}
 function tarjetaVentas(){const v=consumoVentas();if(!v.fechas.length)return `<div class="card" style="margin-top:16px"><h3>Descontar insumos por ventas</h3><p class="note">${Object.keys(D.ventasProd||{}).length?"Todas las ventas por producto cargadas ya se descontaron.":"Cuando subas en «Ventas y cierres» el reporte de MOZZO de <b>ventas por producto</b>, aquí podrás descontar de la bodega lo que gastó cada venta según su receta."}</p></div>`;
   const L=Object.entries(v.tot).sort((a,b)=>b[1]-a[1]);
@@ -1641,7 +1742,8 @@ function rGuia(){const chef=ROL()==="chef";
     ["tablero","Tablero","Cuánta gente visita la página, qué platos miran y cuándo hay más movimiento."],
     ["recetas","Recetas","La receta de cada plato: ingredientes, preparación y ficha. Aquí se da el acceso al chef y se aprueban sus pedidos de permiso."],
     ["fichas","Fichas técnicas","La hoja estándar de cada receta, escalada a las porciones que necesites, lista para imprimir y dejar en cocina."],
-    ["cruce","Armar recetas","Importa el inventario de MOZZO y arma la receta de cada plato: la página ya sugiere los insumos (por el «Uso» de MOZZO y la descripción del menú); tú solo pones los gramos."],
+    ["recetario","Recetario","Todas las recetas con sus ingredientes, el paso a paso y la ficha. Desde aquí muestras u ocultas un plato en el menú."],
+    ["cruce","Armar recetas","Arma la receta de cada plato (los insumos ya vienen sugeridos) o crea un plato nuevo escribiendo su descripción: separa los ingredientes, pones los gramos y te da el precio que deja el margen correcto. El plato nuevo queda oculto en el menú hasta que lo actives."],
     ["facturas","Facturas de compra","Sube el XML, Excel, PDF o foto de la factura del proveedor: actualiza los precios de Bodega, recalcula cada plato y propone precios que solo se aplican si los apruebas."],
     ["productos","Costos y precios","Cuánto cuesta hacer cada producto con los precios de Bodega, cuánto deja y en cuánto conviene venderlo."],
     ["bodega","Bodega","Lo que compras y en cuánto: de ahí sale el costo de cada gramo, mililitro o unidad. También lleva lo que hay en bodega y en casa de la repostera."],
@@ -1661,17 +1763,18 @@ function rGuia(){const chef=ROL()==="chef";
   </div>`;}
 
 /* ================= CRUCE: INVENTARIO MOZZO × MENÚ × FACTURAS ================= */
-const XS={q:"",f:"",plato:null,rows:null,inv:null,fac:null,res:null,msg:""};
+const XS={q:"",f:"",ed:null,inv:null,fac:null,res:null,msg:""};
 const STOPW=new Set("de del la las el los y con en a al para por o u un una su sus tu sin mas e x tipo uso".split(" "));
 const GENER=new Set("adicional adicionales venta directa general varios acompanamiento menu actual nuevo preparaciones preparacion opcional extra casa".split(" "));
 const stem=w=>/(l|n|r|d|z|j|ch)es$/.test(w)&&w.length>4?w.slice(0,-2):w.length>3&&/s$/.test(w)?w.slice(0,-1):w;
 const tks=s=>norm(String(s||"").replace(/\([^)]*\)/g," ")).replace(/[^a-z0-9ñ ]/g," ").split(" ").filter(w=>w&&w.length>1&&!STOPW.has(w)).map(stem);
 const insxDe=n=>(D.insx||[]).find(x=>norm(x.nombre)===norm(n));
+const descDe=m=>{const id=m.base||m.id,c=(D.platos||[]).find(p=>p.id===id);return (c&&c.desc)||(MENU_BASE.find(b=>b.id===id)||{}).d||"";};
 const esBarra=x=>/^barra/i.test((x&&(x.cat||x.categoria))||"");
 
 /* --- sugerencias de ingredientes para un plato --- */
 function sugerencias(m){
-  const nm=new Set(tks(m.n)),dn=new Set([...nm,...tks(m.cat)]),dd=new Set([...dn,...tks((MENU_BASE.find(b=>b.id===(m.base||m.id))||{}).d||"")]);
+  const nm=new Set(tks(m.n)),dn=new Set([...nm,...tks(m.cat)]),dd=new Set([...dn,...tks(descDe(m))]);
   let out=[];
   D.insumos.forEach(x=>{const k=insxDe(x.nombre)||{};if(/utensilio/i.test(k.tipo||""))return;
     let fuerte=false,debil=false,desc=false;
@@ -1687,58 +1790,6 @@ function sugerencias(m){
 const recDePlato=m=>D.recetas.find(r=>r.plato===m.id)||D.recetas.find(r=>!r.plato&&norm(r.nombre)===norm(m.n));
 function estadoPlato(m){const r=recDePlato(m);if(!r)return{k:"sin",t:"Sin receta",r};const a=analiza(r);
   return a.completo?{k:a.estado,t:ESTADO[a.estado]+(a.costoPct!=null?" · "+P(a.costoPct):""),r,a}:{k:"incompleto",t:"Faltan "+(a.falt.length?a.falt.length+" datos":"ingredientes"),r,a};}
-
-/* ================= ARMAR RECETAS ================= */
-function rCruce(){
-  if(XS.inv)return rInvPrev();
-  if(XS.plato)return rPlato();
-  const M=MENU(),E=M.map(m=>({m,e:estadoPlato(m)})),sinP=D.insumos.filter(x=>costoBase(x)==null).length;
-  const cuenta=k=>E.filter(x=>k==="ok"?["sano","vigilar","alto"].includes(x.e.k):x.e.k===k).length;
-  const L=E.filter(x=>(!XS.q||norm(x.m.n+" "+x.m.cat).includes(norm(XS.q)))&&(!XS.f||(XS.f==="ok"?["sano","vigilar","alto"].includes(x.e.k):x.e.k===XS.f)));
-  const cats=[...new Set(L.map(x=>x.m.cat))];
-  $("#sCruce").innerHTML=`<div class="sec-h"><div><span class="mono">Bodega × menú × fichas</span><h2>Armar recetas</h2><p>Cada plato del menú ya trae los insumos que lo componen, cruzados desde el inventario de MOZZO y la descripción del menú. Solo escribe cuántos gramos lleva: el costo sale solo con los precios de Bodega y de las facturas.</p></div>
-    <div class="acts"><label class="btn" for="xInv">Importar inventario MOZZO</label><input type="file" id="xInv" accept=".xlsx,.xls,.csv" hidden><button class="btn" type="button" data-goto="facturas">Cargar factura</button></div></div>
-  ${XS.msg?`<div class="banner ok-b">${XS.msg}</div>`:""}
-  <div class="kpis"><div class="kpi"><span>Platos del menú</span><b>${M.length}</b><small>${(D.insx||[]).length} insumos con ficha MOZZO</small></div><div class="kpi ok"><span>Con receta completa</span><b>${cuenta("ok")}</b><small>costo calculado</small></div><div class="kpi warn"><span>Incompletas</span><b>${cuenta("incompleto")}</b><small>faltan gramos o precios</small></div><div class="kpi bad"><span>Sin receta</span><b>${cuenta("sin")}</b><small>tócalos para armarla</small></div><div class="kpi ${sinP?"warn":""}"><span>Insumos sin precio</span><b>${sinP}</b><small>se completan con facturas</small></div></div>
-  ${!(D.insx||[]).length?`<div class="card" style="margin-top:14px"><h3>Primero: importa el inventario de MOZZO</h3><p class="note">En MOZZO exporta el inventario a Excel y súbelo con «Importar inventario MOZZO». Así la página conoce cada insumo y en qué platos se usa.</p></div>`:""}
-  <div class="bar" style="margin-top:16px"><input type="search" id="xQ" placeholder="Buscar plato…" value="${esc(XS.q)}"><div class="chips">${[["","Todos"],["sin","Sin receta"],["incompleto","Incompletas"],["ok","Completas"]].map(([k,t])=>`<button type="button" data-xf="${k}" aria-pressed="${XS.f===k}">${t}</button>`).join("")}</div></div>
-  ${cats.map(c=>`<h3 class="x-cat">${esc(c)}</h3><div class="tw"><table class="t"><tbody>${L.filter(x=>x.m.cat===c).map(({m,e})=>{const s=e.r?null:sugerencias(m);
-    return `<tr class="click" data-xp="${esc(m.id)}"><td><b>${esc(m.n)}</b><br><small>${e.r?(e.r.ingredientes.length+" ingredientes"+(e.r.porciones>1?" · rinde "+e.r.porciones:"")):s.filter(x=>x.on).length+" insumos sugeridos"}</small></td><td class="n">${m.p?C(m.p):"—"}</td><td class="n">${e.a&&e.a.completo?C(e.a.directo):"—"}</td><td class="n"><span class="pill ${e.k==="sin"?"incompleto":e.k}">${esc(e.t)}</span></td></tr>`;}).join("")}</tbody></table></div>`).join("")||`<div class="empty">No hay platos con ese filtro.</div>`}`;
-}
-function abrirPlato(id){const m=MENU().find(x=>x.id===id);if(!m)return;const r=recDePlato(m),sug=sugerencias(m);
-  const rows=(r?r.ingredientes.map(i=>({on:true,n:i.n,c:i.c||"",u:i.u||"g",razon:""})):[]);
-  sug.forEach(s=>{if(!rows.some(x=>norm(x.n)===norm(s.n)))rows.push({on:!r&&s.on,n:s.n,c:"",u:(insDe(s.n)||{}).unidad||"g",razon:s.razon,sug:true});});
-  XS.plato=m;XS.rows=rows;XS.msg="";render();window.scrollTo({top:0});}
-function filaCosto(x){if(!x.on||!x.n)return "";const l=costoLinea({n:x.n,c:+x.c||0,u:x.u},"",0);
-  return l.ok?`<b>${C2(l.c)}</b>`:`<small class="why">${esc(l.motivo||"")}</small>`;}
-function totPlato(){const m=XS.plato,r=recDePlato(m),porc=(r&&r.porciones)||1;
-  const tmp=Object.assign({},r||{id:"tmp",producto:{}},{ingredientes:XS.rows.filter(x=>x.on&&x.n).map(x=>({n:x.n,c:+x.c||0,u:x.u})),porciones:porc,plato:m.id});
-  const a=analiza(tmp);return {a,porc};}
-function ladoPlato(){const {a,porc}=totPlato();
-  return `<h3>Costo del plato</h3><div class="sum"><div class="big ${a.completo?(a.estado==="sano"?"ok":a.estado==="alto"?"bad":"warn"):""}"><span>Costo por porción</span><b>${a.completo?C(a.directo):"Incompleto"}</b></div><div><span>Precio en el menú</span><b>${a.precio?C(a.precio):"—"}</b></div><div><span>Costo % del precio</span><b>${a.completo&&a.costoPct!=null?P(a.costoPct):"—"}</b></div>${a.completo?`<div><span>Precio sugerido (meta ${D.cfg.objetivo} %)</span><b>${C(a.sug)}</b></div>`:""}</div>
-  ${porc>1?`<p class="note">Esta receta rinde ${porc} porciones: escribe las cantidades de toda la tanda.</p>`:""}
-  ${!a.completo&&a.falt.length?`<p class="note" style="color:var(--warn)">Falta: ${a.falt.slice(0,6).map(esc).join(", ")}${a.falt.length>6?"…":""}. Los que no tienen precio se completan al cargar una factura.</p>`:""}`;}
-function rPlato(){const m=XS.plato,r=recDePlato(m),desc=(MENU_BASE.find(b=>b.id===(m.base||m.id))||{}).d||"";
-  $("#sCruce").innerHTML=`<div class="sec-h"><div><span class="mono">${esc(m.cat)}${r?" · receta existente":" · receta nueva"}</span><h2>${esc(m.n)}</h2>${desc?`<p>${esc(desc)}</p>`:""}</div><button class="link" type="button" id="xBack">← Volver a la lista</button></div>
-  <div class="ed"><div class="card"><h3>Ingredientes <small>${XS.rows.filter(x=>x.on).length} marcados</small></h3>
-    <p class="note">Marca los que lleva y escribe la cantidad por porción. Los marcados con «Uso en MOZZO» o «Descripción» los encontró la página sola; quita los que no correspondan.</p>
-    <div class="tw"><table class="t x-ing"><thead><tr><th></th><th>Insumo de Bodega</th><th class="n">Cantidad</th><th>Unidad</th><th class="n">Costo</th></tr></thead><tbody>${XS.rows.map((x,i)=>`<tr class="${x.on?"":"off"}" data-xr="${i}"><td><input type="checkbox" data-xk="on" ${x.on?"checked":""} aria-label="Usar"></td>
-      <td><input data-xk="n" list="dlXI" value="${esc(x.n)}" placeholder="Busca un insumo">${x.razon?`<small class="x-why">${esc(x.razon)}</small>`:""}${x.n&&!insDe(x.n)&&!recDe(x.n)?`<small class="why">No está en Bodega</small>`:""}</td>
-      <td class="n"><input data-xk="c" type="number" step="any" min="0" value="${x.c}" placeholder="0" style="max-width:96px"></td>
-      <td><select data-xk="u">${U_REC.map(u=>`<option value="${u}" ${u===x.u?"selected":""}>${U_NOM[u]}</option>`).join("")}</select></td><td class="n" data-xc="${i}">${filaCosto(x)}</td></tr>`).join("")}</tbody></table></div>
-    <datalist id="dlXI">${D.insumos.map(x=>`<option value="${esc(x.nombre)}">`).join("")}${D.recetas.filter(k=>(k.producto||{}).tipo==="Preparación base").map(k=>`<option value="${esc(k.nombre)}">`).join("")}</datalist>
-    <div class="acts"><button class="btn" type="button" id="xAdd">+ Agregar ingrediente</button></div></div>
-  <aside class="side"><div class="card" id="xSide">${ladoPlato()}</div><div class="card"><div class="acts"><button class="btn solid" type="button" id="xSave">Guardar receta</button><span class="msg" id="xMsg"></span></div><p class="note">Se guarda en Recetas (ligada a este plato) y aparece en Fichas técnicas y en Costos y precios.</p></div></aside></div>`;}
-function xLeeFila(tr){const i=+tr.dataset.xr,x=XS.rows[i];tr.querySelectorAll("[data-xk]").forEach(el=>{const k=el.dataset.xk;x[k]=k==="on"?el.checked:el.value;});
-  if(tr.querySelector("[data-xk=n]")===document.activeElement){const ins=insDe(x.n);if(ins&&!x._u){x.u=ins.unidad;tr.querySelector("[data-xk=u]").value=ins.unidad;}}
-  tr.classList.toggle("off",!x.on);$(`[data-xc="${i}"]`).innerHTML=filaCosto(x);$("#xSide").innerHTML=ladoPlato();}
-async function guardarPlato(){const m=XS.plato,r=recDePlato(m),msg=$("#xMsg"),ing=XS.rows.filter(x=>x.on&&x.n.trim()).map(x=>({n:x.n.trim(),c:+x.c||0,u:x.u}));
-  if(!ing.length){msg.textContent="Marca al menos un ingrediente.";return;}
-  const rec=r?Object.assign({},r,{ingredientes:ing}):{plato:m.id,nombre:m.n,porciones:1,ingredientes:ing,pasos:"",notas:"",ficha:{},producto:{tipo:m.w==="bebidas"?"Bebida":"Platillo"}};
-  $("#xSave").disabled=true;msg.textContent="Guardando…";
-  try{const k=await api({accion:"receta_guardar",token:tok(),receta:rec});if(!k.ok){msg.textContent=k.error==="demo"?"En el modo de ejemplo no se guarda.":"No se pudo guardar.";$("#xSave").disabled=false;return;}
-    const sinC=ing.filter(i=>!i.c).length;XS.msg=`Receta de <b>${esc(m.n)}</b> guardada${sinC?` · faltan ${sinC} cantidades`:""}.`;XS.plato=null;await recargar();}
-  catch(_){msg.textContent="No se pudo conectar.";$("#xSave").disabled=false;}}
 
 /* --- importar inventario de MOZZO --- */
 async function leerInvMozzo(file){
@@ -1872,21 +1923,14 @@ async function aprobar(id){const R=XS.res,p=R.productos.find(x=>x.receta===id),i
 
 /* --- eventos --- */
 document.addEventListener("input",e=>{const t=e.target;
-  if(t.id==="xQ"){XS.q=t.value;const p=t.selectionStart;rCruce();const i=$("#xQ");i.focus();try{i.setSelectionRange(p,p);}catch(_){}return;}
-  const tr=t.closest("[data-xr]");if(tr&&XS.plato){if(t.dataset.xk==="u")XS.rows[+tr.dataset.xr]._u=1;xLeeFila(tr);return;}
   const fl=t.closest("[data-fl]");if(fl&&XS.fac){fLeeFila(fl);}});
 document.addEventListener("change",async e=>{const t=e.target;
-  const tr=t.closest("[data-xr]");if(tr&&XS.plato){if(t.dataset.xk==="n"){const x=XS.rows[+tr.dataset.xr],ins=insDe(t.value);if(ins&&!x._u)x.u=ins.unidad;if(t.value&&!x.on)x.on=true;rPlato();}else xLeeFila(tr);return;}
   const fl=t.closest("[data-fl]");if(fl&&XS.fac){fLeeFila(fl);const y=scrollY;rFacRev();window.scrollTo(0,y);return;}
   if(t.id==="xInv"&&t.files[0]){const f=t.files[0];t.value="";try{XS.inv={archivo:f.name,filas:await leerInvMozzo(f)};render();}catch(err){XS.msg=err.message==="formato"?"Ese archivo no parece el inventario de MOZZO (no tiene la columna «name»).":"No se pudo leer el archivo.";render();}return;}
   if(t.id==="fFile"&&t.files[0]){const f=t.files[0];t.value="";cargarFactura(f);}});
 document.addEventListener("click",async e=>{const t=e.target.closest("button,[data-xp],[data-goto]");if(!t)return;
   if(t.dataset.goto){irA(t.dataset.goto);return;}
-  if(t.dataset.xp){abrirPlato(t.dataset.xp);return;}
-  if(t.dataset.xf!=null&&t.closest("#sCruce")){XS.f=t.dataset.xf;rCruce();return;}
-  if(t.id==="xBack"){XS.plato=null;XS.inv=null;rCruce();return;}
-  if(t.id==="xAdd"){XS.rows.push({on:true,n:"",c:"",u:"g",razon:""});rPlato();const ins=$$("#sCruce [data-xk=n]");ins[ins.length-1].focus();return;}
-  if(t.id==="xSave"){guardarPlato();return;}
+  if(t.id==="xBack"&&XS.inv){XS.inv=null;rCruce();return;}
   if(t.id==="xiGo"){importarInv(t);return;}
   if(t.id==="fBack"){XS.fac=null;rFacturas();return;}
   if(t.id==="fFin"){XS.res=null;rFacturas();return;}
@@ -1898,6 +1942,337 @@ document.addEventListener("click",async e=>{const t=e.target.closest("button,[da
 ["dragover","dragenter"].forEach(ev=>document.addEventListener(ev,e=>{const d=e.target.closest&&e.target.closest("#fDrop");if(d){e.preventDefault();d.classList.add("over");}}));
 document.addEventListener("dragleave",e=>{const d=e.target.closest&&e.target.closest("#fDrop");if(d)d.classList.remove("over");});
 document.addEventListener("drop",e=>{const d=e.target.closest&&e.target.closest("#fDrop");if(!d)return;e.preventDefault();d.classList.remove("over");const f=e.dataTransfer.files[0];if(f)cargarFactura(f);});
+
+/* ================= MÓDULO DE COSTEO: precio inteligente y explosión de recetas ================= */
+/* Precio recomendado: cubre el costo de insumos (meta de costo %), el tiempo de cocina con los gastos fijos,
+   y se compara con lo que cobran platos parecidos del menú para ganar lo máximo sin salirse de rango. */
+const MARGEN_REAL_MIN=15; // % de ganancia neta mínima después de insumos y gastos fijos del local
+function redondeoPrecio(v){if(!v)return 0;const r=D.cfg.redondeo||100,p=Math.ceil(v/r)*r;
+  if(r>=100&&p-50>=v)return p-50; // termina en 50 cuando alcanza (₡4.350 en vez de ₡4.400)
+  return p;}
+function pares(m,excl){const L=MENU().filter(x=>x.p>0&&x.id!==excl&&x.w===m.w);const mismos=L.filter(x=>norm(x.cat)===norm(m.cat));return mismos.length>=3?{L:mismos,de:"de «"+m.cat+"»"}:{L,de:m.w==="bebidas"?"de bebidas":"de cocina"};}
+const pct=(arr,q)=>{if(!arr.length)return 0;const a=[...arr].sort((x,y)=>x-y),i=(a.length-1)*q,lo=Math.floor(i),hi=Math.ceil(i);return a[lo]+(a[hi]-a[lo])*(i-lo);};
+/* k: {ing (costo insumos por porción), empaque, min (minutos de mano de obra por porción)}, m: {w,cat,id} */
+/* gastos fijos del mes repartidos entre los platos que se venden al mes (de las ventas por producto de MOZZO) */
+function gastoPorPlato(){const V=D.ventasProd||{},f=Object.keys(V);if(f.length<5)return null;let t=0;f.forEach(k=>Object.values(V[k]).forEach(q=>t+=+q||0));
+  const K=calc();const porDia=t/f.length;return porDia&&K.G?{v:K.G/(porDia*K.dias),G:K.G,n:Math.round(porDia*K.dias)}:null;}
+function precioInteligente(k,m){
+  const obj=D.cfg.objetivo||30,cmin=costoMin(),gp=gastoPorPlato(),directo=(k.ing||0)+(k.empaque||0),tiempo=gp?gp.v:cmin*(k.min||0),real=directo+tiempo;
+  if(!directo)return null;
+  const pFood=directo/(obj/100),pReal=real/(1-MARGEN_REAL_MIN/100);
+  const base=redondeoPrecio(conIva(Math.max(pFood,pReal)));
+  const piso=redondeoPrecio(conIva(Math.max(directo/0.45,real/0.9)));
+  const P=pares(m,m.id),pr=P.L.map(x=>x.p),med=pct(pr,.5),p75=pct(pr,.75),mx=pr.length?Math.max(...pr):0;
+  const techo=pr.length>=3?Math.max(redondeoPrecio(p75*1.15),redondeoPrecio(mx)):Math.round(base*1.3);
+  let rec=base,porque="cubre la meta de costo de insumos ("+obj+" %) y el tiempo de cocina";
+  if(pr.length>=3&&med>base){rec=Math.min(redondeoPrecio(med),techo);porque="los platos "+P.de+" se venden alrededor de "+C(med)+": puedes cobrar eso y ganar más";}
+  let aviso="";if(pr.length>=3&&base>techo)aviso="Este costo pide un precio más alto que lo que cobra el menú por platos parecidos ("+C(mx)+" el más caro). Revisa porciones o insumos caros.";
+  return{obj,cmin,gp,directo,tiempo,real,pFood,base,piso,techo,rec,porque,aviso,mercado:{n:pr.length,med,p75,mx,de:P.de}};}
+function margenes(precio,k){const n=sinIva(precio),directo=(k.ing||0)+(k.empaque||0),gp=gastoPorPlato(),real=directo+(gp?gp.v:costoMin()*(k.min||0));
+  return{neto:n,costoPct:n?directo/n*100:null,gan:n-directo,ganReal:n-real,margenReal:n?(n-real)/n*100:null};}
+function panelPrecio(k,m,precio){const R=precioInteligente(k,m);if(!R)return `<p class="note">El precio recomendado aparece cuando los ingredientes tienen cantidad y precio.</p>`;
+  const M=margenes(precio||R.rec,k),cl=v=>v==null?"":v>=MARGEN_REAL_MIN?"ok":v>=10?"warn":"bad";
+  return `<div class="pi"><div class="pi-rec"><span>Precio recomendado</span><b>${C(R.rec)}</b><small>${esc(R.porque)}</small></div>
+    <div class="pi-rango"><div><span>Mínimo rentable</span><b>${C(R.piso)}</b></div><div><span>Por costo</span><b>${C(R.base)}</b></div><div><span>Techo del mercado</span><b>${C(R.techo)}</b></div></div>
+    ${R.aviso?`<p class="note" style="color:var(--warn)">${esc(R.aviso)}</p>`:""}
+    <table class="t pi-t"><tbody><tr><td>Insumos por porción</td><td class="n">${C(k.ing||0)}</td></tr>${k.empaque?`<tr><td>Empaque</td><td class="n">${C(k.empaque)}</td></tr>`:""}
+      <tr><td>Gastos fijos del local <small>${R.gp?`${C(R.gp.G)} al mes ÷ ${N(R.gp.n)} platos vendidos`:`estimado: ${k.min||0} min × ${C2(R.cmin)}/min (sube ventas por producto para afinarlo)`}</small></td><td class="n">${C(R.tiempo)}</td></tr><tr><td><b>Costo real por plato</b></td><td class="n"><b>${C(R.real)}</b></td></tr>
+      <tr><td>${D.cfg.ivaIncluido?`Precio sin IVA <small>(${C(precio||R.rec)} con IVA ${D.cfg.iva||13} %)</small>`:"Precio de venta"}</td><td class="n">${C(M.neto)}</td></tr>
+      <tr><td>Costo de insumos sobre el precio <small>meta ${R.obj} %</small></td><td class="n ${M.costoPct<=R.obj?"down":"up"}">${P(M.costoPct)}</td></tr>
+      <tr><td><b>Ganancia real por plato</b></td><td class="n"><b class="${cl(M.margenReal)==="ok"?"down":"up"}">${C(M.ganReal)} · ${P(M.margenReal)}</b></td></tr></tbody></table>
+    <p class="note">El 10 % de servicio se cobra aparte y es del personal. ${R.mercado.n?`Comparado con ${R.mercado.n} platos ${esc(R.mercado.de)} (mediana ${C(R.mercado.med)}).`:""}</p></div>`;}
+
+/* Explota una receta en insumos de Bodega (para descontar inventario). Si un ingrediente es una preparación
+   que NO está en Bodega, se abre en sus propios ingredientes según su rendimiento. */
+function explota(r,factor,out,faltan,depth){depth=depth||0;
+  (r.ingredientes||[]).forEach(i=>{if(!i.n||!+i.c)return;const b=U[i.u]||["g",1],x=insDe(i.n),sub=recDe(i.n,r.id);
+    if(x&&(x.unidad===b[0])&&(!sub||x.stock!=null||costoBase(x)!=null)){out[x.nombre]=(out[x.nombre]||0)+i.c*b[1]*factor;return;}
+    if(sub&&depth<3){const p=sub.producto||{},rb=U[p.rindeU];let f=null;
+      if(b[0]!=="u"&&+p.rinde&&rb&&rb[0]===b[0])f=i.c*b[1]/(+p.rinde*rb[1]);else if(b[0]==="u")f=i.c*b[1]/(sub.porciones||1);
+      if(f!=null){explota(sub,factor*f,out,faltan,depth+1);return;}}
+    if(faltan)faltan[i.n]=1;});
+  return out;}
+
+/* ================= ARMAR RECETAS: platos del menú, platos nuevos y preparaciones ================= */
+const lev=(a,b)=>{if(Math.abs(a.length-b.length)>2)return 9;const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;
+  for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length];};
+const tokEq=(a,b)=>a===b||(a.length>=5&&b.length>=5&&a[0]===b[0]&&lev(a,b)<=(Math.min(a.length,b.length)>=7?2:1));
+const esPrep=n=>{const k=insxDe(n);return !!(recDe(n)&&(recDe(n).producto||{}).tipo==="Preparación base")||/preparaci/i.test((k&&k.cat)||"");};
+function unidadProbable(n){const t=norm(n);if(/\b(pan|huevo|tortilla|bollo|croissant|bagel|galleta|empanada|waffle|wafle|arepa|pita|baguette|chabata|ciabatta)\b/.test(t))return "u";
+  if(/\b(leche|jugo|aceite|vinagre|jarabe|vino|agua|refresco|cerveza|licor|espresso|caldo|consome|crema liquida)\b/.test(t))return "ml";return "g";}
+/* Separa la descripción en ingredientes: «pan chabata, jamón de pavo, queso fundido y jalea de arándanos» */
+function ingredientesDeTexto(t){
+  return String(t||"").replace(/\([^)]*\)/g," ").split(/[,;\n•·]|\s+(?:y|e|con|más|mas|sobre|acompañad[oa]s?\s+(?:de|con)|servid[oa]s?\s+con|bañad[oa]s?\s+(?:en|con))\s+/i)
+    .map(x=>x.replace(/^\s*(?:y|e|con)\s+/i,"").replace(/\.+\s*$/,"").trim())
+    .map(x=>{let y=x;for(let k=0;k<3;k++)y=y.replace(/^(?:un|una|unos|unas|dos|tres|cuatro|el|la|los|las|del|de|en|al|a la|nuestr[oa]s?|trocitos|rodajas|lascas|láminas|laminas|tiras|cubos|hojas|toque|chorrito|porción|porcion|cama|lluvia|base)\s+(?:de\s+)?/i,"");return y.trim();})
+    .filter(x=>x.length>=3&&tks(x).length&&!/^(al gusto|de la casa|a la plancha|hech[oa] en casa|recién hech[oa])$/i.test(x)).slice(0,25);}
+/* Busca el insumo de Bodega (o preparación) que corresponde a una frase */
+function buscaInsumo(frase){const pt=tks(frase);if(!pt.length)return null;let best=null,alt=null;
+  const cand=[...D.insumos.map(x=>x.nombre),...D.recetas.filter(r=>(r.producto||{}).tipo==="Preparación base").map(r=>r.nombre)];
+  cand.forEach(n=>{const it=tks(n);if(!it.length)return;const k=insxDe(n);if(k&&/utensilio/i.test(k.tipo||""))return;
+    const todos=it.every(t=>pt.some(p=>tokEq(p,t))),cubre=pt.every(p=>it.some(t=>tokEq(p,t)));
+    if(todos&&cubre){if(!best||best.s<3)best={n,s:3};}else if(todos&&it.length>=1&&(!best||best.s<2+it.length/10))best={n,s:2+it.length/10};
+    else if(cubre&&(!alt||it.length<alt.l))alt={n,l:it.length};});
+  return{n:best?best.n:"",alt:!best&&alt?alt.n:""};}
+const capital=s=>s.charAt(0).toUpperCase()+s.slice(1);
+function filaDeFrase(f){const k=buscaInsumo(f);if(k&&k.n){const x=insDe(k.n);return{on:true,n:k.n,c:"",u:x?x.unidad:"u",razon:"Descripción",auto:f};}
+  return{on:true,n:capital(f),c:"",u:unidadProbable(f),razon:"",auto:f,alt:k?k.alt:"",nuevo:true};}
+
+/* --- estado del editor --- */
+function edNuevo(){XS.ed={modo:"nuevo",nombre:"",w:"cocina",cat:"",desc:"",rows:[],porciones:1,min:8,empaque:0,precio:0,pasos:"",activar:false};XS.msg="";render();window.scrollTo({top:0});}
+function edMenu(id){const m=MENU().find(x=>x.id===id);if(!m)return;const r=recDePlato(m),sug=sugerencias(m),pd=(r&&r.producto)||{};
+  const rows=r?r.ingredientes.map(i=>({on:true,n:i.n,c:i.c||"",u:i.u||"g",razon:""})):[];
+  sug.forEach(s=>{if(!rows.some(x=>norm(x.n)===norm(s.n)))rows.push({on:!r&&s.on,n:s.n,c:"",u:(insDe(s.n)||{}).unidad||"g",razon:s.razon});});
+  XS.ed={modo:"menu",m,r,nombre:m.n,w:m.w,cat:m.cat,desc:descDe(m),rows,porciones:(r&&r.porciones)||1,min:pd.seg?Math.round(pd.seg/60):(m.w==="bebidas"?3:8),empaque:+pd.empaque||0,precio:m.p||0,pasos:(r&&r.pasos)||"",aplicar:false};
+  XS.msg="";render();window.scrollTo({top:0});}
+function edPrep(nombre){const r=recDe(nombre),x=insDe(nombre),pd=(r&&r.producto)||{};
+  XS.ed={modo:"prep",padre:XS.ed,nombre:r?r.nombre:nombre,r,rows:r?r.ingredientes.map(i=>({on:true,n:i.n,c:i.c||"",u:i.u||"g"})):[],porciones:(r&&r.porciones)||1,rinde:+pd.rinde||"",rindeU:pd.rindeU||(x?x.unidad:"g"),pasos:(r&&r.pasos)||"",min:0,empaque:0};
+  render();window.scrollTo({top:0});}
+function edReceta(){const E=XS.ed,ing=E.rows.filter(x=>x.on&&String(x.n).trim()).map(x=>({n:String(x.n).trim(),c:+x.c||0,u:x.u}));
+  const base=E.r||{id:"tmp-"+E.modo,producto:{}},pd=Object.assign({},base.producto||{});
+  if(E.modo==="prep"){pd.tipo="Preparación base";pd.rinde=+E.rinde||0;pd.rindeU=E.rindeU;}else{pd.seg=Math.round((+E.min||0)*60);pd.empaque=+E.empaque||0;if(!pd.tipo)pd.tipo=E.w==="bebidas"?"Bebida":"Platillo";}
+  return Object.assign({},base,{nombre:E.nombre,plato:E.modo==="menu"?E.m.id:(base.plato||""),porciones:Math.max(1,+E.porciones||1),ingredientes:ing,pasos:E.pasos,producto:pd});}
+function edCosto(){const E=XS.ed,r=edReceta(),k=costoProd(Object.assign({},r,{id:r.id||"tmp"}));
+  return{r,k,ing:k.porcion-(k.empaque||0),completo:k.completo};}
+
+/* --- lista --- */
+function rCruce(){
+  if(XS.inv)return rInvPrev();
+  if(XS.ed)return rEd();
+  const M=MENU(),E=M.map(m=>({m,e:estadoPlato(m)})),sinP=D.insumos.filter(x=>costoBase(x)==null).length,ME=D.menuEstado||{};
+  const oculto=m=>ME[m.base||m.id]===false;
+  const cuenta=k=>E.filter(x=>k==="ok"?["sano","vigilar","alto"].includes(x.e.k):k==="oculto"?oculto(x.m):x.e.k===k).length;
+  const L=E.filter(x=>(!XS.q||norm(x.m.n+" "+x.m.cat).includes(norm(XS.q)))&&(!XS.f||(XS.f==="ok"?["sano","vigilar","alto"].includes(x.e.k):XS.f==="oculto"?oculto(x.m):x.e.k===XS.f)));
+  const cats=[...new Set(L.map(x=>x.m.cat))];
+  $("#sCruce").innerHTML=`<div class="sec-h"><div><span class="mono">Bodega × menú × fichas</span><h2>Armar recetas</h2><p>Cada plato ya trae sus insumos sugeridos. Escribe los gramos y la página calcula el costo y el precio que te deja el margen correcto. Para un plato nuevo, basta con escribir su descripción.</p></div>
+    <div class="acts"><button class="btn solid" type="button" id="xNuevo">+ Plato nuevo</button><label class="btn" for="xInv">Importar inventario MOZZO</label><input type="file" id="xInv" accept=".xlsx,.xls,.csv" hidden></div></div>
+  ${XS.msg?`<div class="banner ok-b">${XS.msg}</div>`:""}
+  <div class="kpis"><div class="kpi"><span>Platos del menú</span><b>${M.length}</b><small>${cuenta("oculto")} ocultos</small></div><div class="kpi ok"><span>Con receta completa</span><b>${cuenta("ok")}</b><small>costo y precio calculados</small></div><div class="kpi warn"><span>Incompletas</span><b>${cuenta("incompleto")}</b><small>faltan gramos o precios</small></div><div class="kpi bad"><span>Sin receta</span><b>${cuenta("sin")}</b><small>tócalos para armarla</small></div><div class="kpi ${sinP?"warn":""}"><span>Insumos sin precio</span><b>${sinP}</b><small><button type="button" class="link" data-goto="facturas">cargar facturas →</button></small></div></div>
+  ${!(D.insx||[]).length?`<div class="card" style="margin-top:14px"><h3>Primero: importa el inventario de MOZZO</h3><p class="note">En MOZZO exporta el inventario a Excel y súbelo con «Importar inventario MOZZO». Así la página conoce cada insumo y en qué platos se usa.</p></div>`:""}
+  <div class="bar" style="margin-top:16px"><input type="search" id="xQ" placeholder="Buscar plato…" value="${esc(XS.q)}"><div class="chips">${[["","Todos"],["sin","Sin receta"],["incompleto","Incompletas"],["ok","Completas"],["oculto","Ocultos en el menú"]].map(([k,t])=>`<button type="button" data-xf="${k}" aria-pressed="${XS.f===k}">${t}</button>`).join("")}</div></div>
+  ${cats.map(c=>`<h3 class="x-cat">${esc(c)}</h3><div class="tw"><table class="t"><tbody>${L.filter(x=>x.m.cat===c).map(({m,e})=>{const s=e.r?null:sugerencias(m);
+    return `<tr class="click" data-xp="${esc(m.id)}"><td><b>${esc(m.n)}</b>${oculto(m)?' <span class="pill incompleto">Oculto</span>':""}<br><small>${e.r?(e.r.ingredientes.length+" ingredientes"+(e.r.porciones>1?" · rinde "+e.r.porciones:"")):s.filter(x=>x.on).length+" insumos sugeridos"}</small></td><td class="n">${m.p?C(m.p):"—"}</td><td class="n">${e.a&&e.a.completo?C(e.a.directo):"—"}</td><td class="n"><span class="pill ${e.k==="sin"?"incompleto":e.k}">${esc(e.t)}</span></td></tr>`;}).join("")}</tbody></table></div>`).join("")||`<div class="empty">No hay platos con ese filtro.</div>`}`;
+}
+
+/* --- editor --- */
+function estadoFila(x){if(!x.n)return "";const ins=insDe(x.n),sub=recDe(x.n);
+  if(x.nuevo&&!ins&&!sub)return `<small class="x-new">Nuevo: se crea en Bodega${x.alt?` · <button type="button" class="link" data-xalt="${esc(x.alt)}">¿Es «${esc(x.alt)}»?</button>`:""}</small>`;
+  if(!ins&&!sub)return `<small class="why">No está en Bodega · se crea al guardar</small>`;
+  return `${x.razon?`<small class="x-why">${esc(x.razon)}</small>`:""}${esPrep(x.n)?`<small><button type="button" class="link" data-xprep="${esc(x.n)}">${sub?"Ver su receta (preparación)":"Armar su receta (preparación)"}</button></small>`:""}`;}
+function filaCosto(x){if(!x.on||!x.n)return "";const l=costoLinea({n:x.n,c:+x.c||0,u:x.u},"",0);return l.ok?`<b>${C2(l.c)}</b>`:`<small class="why">${esc(l.motivo||"")}</small>`;}
+function filasHtml(){return XS.ed.rows.map((x,i)=>`<tr class="${x.on?"":"off"}" data-xr="${i}"><td><input type="checkbox" data-xk="on" ${x.on?"checked":""} aria-label="Usar"></td>
+  <td><input data-xk="n" list="dlXI" value="${esc(x.n)}" placeholder="Busca o escribe un insumo">${estadoFila(x)}</td>
+  <td class="n"><input data-xk="c" type="number" step="any" min="0" value="${x.c}" placeholder="0" style="max-width:96px"></td>
+  <td><select data-xk="u">${U_REC.map(u=>`<option value="${u}" ${u===x.u?"selected":""}>${U_NOM[u]}</option>`).join("")}</select></td><td class="n" data-xc="${i}">${filaCosto(x)}</td><td><button type="button" class="link danger" data-xdel="${i}" aria-label="Quitar">✕</button></td></tr>`).join("");}
+function ladoEd(){const E=XS.ed,K=edCosto();
+  if(E.modo==="prep"){const rb=U[E.rindeU]||["g",1],porU=K.completo&&+E.rinde?K.k.total/(+E.rinde*rb[1]):null;
+    return `<h3>Costo de la preparación</h3><div class="sum"><div class="big"><span>Costo de la tanda</span><b>${K.completo?C(K.k.total):"Incompleto"}</b></div><div><span>Rinde</span><b>${E.rinde?N(+E.rinde)+" "+(U_NOM[E.rindeU]||E.rindeU):"—"}</b></div>${porU!=null&&rb[0]!=="u"?`<div><span>Por ${rb[0]==="g"?"kg":"litro"}</span><b>${C(porU*1000)}</b></div>`:""}${porU!=null&&rb[0]==="u"?`<div><span>Por unidad</span><b>${C(porU)}</b></div>`:""}</div>
+      <p class="note">Con lo que rinde, cada plato que use esta preparación toma su costo exacto, y al vender se descuentan de Bodega sus ingredientes (si la preparación no se controla como insumo).</p>`;}
+  const k={ing:K.ing,empaque:+E.empaque||0,min:+E.min||0},m={w:E.w,cat:E.cat||(E.m&&E.m.cat)||"",id:E.m?E.m.id:""};
+  return `<h3>Costo y precio</h3><div class="sum"><div class="big ${K.completo?"":"warn"}"><span>Costo de insumos por porción</span><b>${K.completo?C(K.ing):"Incompleto"}</b></div>${E.porciones>1?`<div><span>Rinde</span><b>${E.porciones} porciones</b></div>`:""}</div>
+    ${!K.completo&&K.k.falt.length?`<p class="note" style="color:var(--warn)">Falta cantidad o precio de: ${K.k.falt.slice(0,6).map(esc).join(", ")}${K.k.falt.length>6?"…":""}. Los precios se completan al cargar facturas.</p>`:""}
+    ${K.completo?panelPrecio(k,m,+E.precio||0):""}`;}
+function rEd(){const E=XS.ed,nuevo=E.modo==="nuevo",prep=E.modo==="prep",cats=[...new Set(MENU().filter(x=>x.w===E.w).map(x=>x.cat))];
+  const K=edCosto(),R=!prep&&K.completo?precioInteligente({ing:K.ing,empaque:+E.empaque||0,min:+E.min||0},{w:E.w,cat:E.cat,id:E.m?E.m.id:""}):null;
+  if(nuevo&&!E.precioTocado&&R)E.precio=R.rec;
+  $("#sCruce").innerHTML=`<div class="sec-h"><div><span class="mono">${prep?"Preparación base · receta interna":nuevo?"Plato nuevo":esc(E.cat)+(E.r?" · receta existente":" · receta nueva")}</span><h2>${esc(E.nombre||"Plato nuevo")}</h2>${!nuevo&&!prep&&E.desc?`<p>${esc(E.desc)}</p>`:""}</div><button class="link" type="button" id="xBack">← ${prep&&E.padre?"Volver al plato":"Volver a la lista"}</button></div>
+  <div class="ed"><div class="grid">
+    ${nuevo?`<div class="card"><h3>Datos del plato</h3><div class="grid g3"><label class="f"><span>Nombre</span><input id="eN" maxlength="80" value="${esc(E.nombre)}" placeholder="Sándwich Nórdico"></label>
+      <label class="f"><span>Sección</span><select id="eW"><option value="cocina" ${E.w==="cocina"?"selected":""}>Cocina</option><option value="bebidas" ${E.w==="bebidas"?"selected":""}>Bebidas</option></select></label>
+      <label class="f"><span>Categoría del menú</span><input id="eC" list="dlXC" value="${esc(E.cat)}" placeholder="Sándwiches"><datalist id="dlXC">${cats.map(c=>`<option value="${esc(c)}">`).join("")}</datalist></label></div>
+      <label class="f"><span>Descripción (como saldrá en el menú)</span><textarea id="eD" rows="3" maxlength="500" placeholder="Pan chabata, jamón de pavo, queso fundido y jalea de arándanos.">${esc(E.desc)}</textarea></label>
+      <p class="note">Mientras escribes, cada ingrediente de la descripción aparece abajo: los que ya están en Bodega se enlazan solos y los demás se crean como insumos nuevos al guardar.</p></div>`:""}
+    ${prep?`<div class="card"><h3>¿Cuánto rinde?</h3><div class="grid g3"><label class="f"><span>La tanda rinde</span><input id="eR" type="number" step="any" min="0" value="${E.rinde}" placeholder="1200"></label><label class="f"><span>Unidad</span><select id="eRU">${["g","kg","ml","l","u"].map(u=>`<option value="${u}" ${u===E.rindeU?"selected":""}>${U_NOM[u]}</option>`).join("")}</select></label></div><p class="note">Ej.: con estos ingredientes salen 1.200 g de salsa. Así cada plato que lleve 50 g toma su costo exacto.</p></div>`:""}
+    <div class="card"><h3>Ingredientes <small>${E.rows.filter(x=>x.on).length} marcados</small></h3>
+      <p class="note">${prep?"Ingredientes de toda la tanda.":"Cantidad "+(E.porciones>1?"de toda la tanda ("+E.porciones+" porciones)":"por porción")+". Quita los que no correspondan."}</p>
+      <div class="tw"><table class="t x-ing"><thead><tr><th></th><th>Insumo</th><th class="n">Cantidad</th><th>Unidad</th><th class="n">Costo</th><th></th></tr></thead><tbody id="xRows">${filasHtml()}</tbody></table></div>
+      <datalist id="dlXI">${D.insumos.map(x=>`<option value="${esc(x.nombre)}">`).join("")}${D.recetas.filter(k=>(k.producto||{}).tipo==="Preparación base").map(k=>`<option value="${esc(k.nombre)}">`).join("")}</datalist>
+      <div class="acts"><button class="btn" type="button" id="xAdd">+ Agregar ingrediente</button></div></div>
+    <div class="card"><h3>Preparación</h3>${prep?"":`<div class="grid g3"><label class="f"><span>La receta rinde (porciones)</span><input id="eP" type="number" min="1" max="100" value="${E.porciones}"></label><label class="f"><span>Tiempo de cocina por plato (min)</span><input id="eM" type="number" min="0" max="120" step="any" value="${E.min}"></label><label class="f"><span>Empaque por plato (₡, opcional)</span><input id="eE" type="number" min="0" step="10" value="${E.empaque||""}" placeholder="0"></label></div>`}
+      <label class="f"><span>Pasos (uno por línea)</span><textarea id="eS" rows="6" maxlength="4000" placeholder="1. Tostar el pan…&#10;2. …">${esc(E.pasos)}</textarea></label></div>
+  </div>
+  <aside class="side"><div class="card" id="xSide">${ladoEd()}</div>
+    <div class="card">${prep?"":`<label class="f"><span>Precio de venta con IVA (₡)</span><input id="ePr" type="number" min="0" step="50" value="${E.precio||""}" placeholder="${R?R.rec:""}"></label>
+      ${R?`<button type="button" class="link" id="eUsa">Usar el recomendado (${C(R.rec)})</button>`:""}
+      ${nuevo?`<label class="chk"><input type="checkbox" id="eAct" ${E.activar?"checked":""}> Mostrarlo ya en el menú (si no, queda oculto para activarlo cuando quieras)</label>`:`<label class="chk"><input type="checkbox" id="eApl" ${E.aplicar?"checked":""}> Cambiar el precio en el menú a este valor</label>`}`}
+      <div class="acts"><button class="btn solid" type="button" id="xSave">${nuevo?"Crear plato y receta":prep?"Guardar preparación":"Guardar receta"}</button><span class="msg" id="xMsg"></span></div>
+      <p class="note">${nuevo?"Se crea la receta, los insumos nuevos en Bodega y el plato en el menú de la página.":prep?"Se guarda en Recetas como preparación base.":"Se guarda en Recetas y aparece en el Recetario, Fichas técnicas y Costos."}</p></div></aside></div>`;}
+function edLee(){const E=XS.ed,v=id=>{const el=$("#"+id);return el?el.value:null;};
+  if(v("eN")!=null)E.nombre=v("eN").trim();if(v("eW")!=null)E.w=v("eW");if(v("eC")!=null)E.cat=v("eC").trim();if(v("eD")!=null)E.desc=v("eD");
+  if(v("eR")!=null)E.rinde=v("eR");if(v("eRU")!=null)E.rindeU=v("eRU");if(v("eP")!=null)E.porciones=Math.max(1,+v("eP")||1);if(v("eM")!=null)E.min=+v("eM")||0;if(v("eE")!=null)E.empaque=+v("eE")||0;
+  if(v("eS")!=null)E.pasos=v("eS");if(v("ePr")!=null)E.precio=+v("ePr")||0;if($("#eAct"))E.activar=$("#eAct").checked;if($("#eApl"))E.aplicar=$("#eApl").checked;}
+function edRefresca(){const E=XS.ed;if(E.modo==="nuevo"&&!E.precioTocado){const K=edCosto(),R=K.completo?precioInteligente({ing:K.ing,empaque:+E.empaque||0,min:+E.min||0},{w:E.w,cat:E.cat,id:""}):null;if(R){E.precio=R.rec;const i=$("#ePr");if(i)i.value=R.rec;}}
+  $("#xSide").innerHTML=ladoEd();$$("#xRows [data-xc]").forEach(td=>{td.innerHTML=filaCosto(XS.ed.rows[+td.dataset.xc]);});}
+let edT=0;function edDesc(){clearTimeout(edT);edT=setTimeout(()=>{const E=XS.ed;if(!E||E.modo!=="nuevo")return;const fr=ingredientesDeTexto(E.desc);
+  E.rows=E.rows.filter(x=>!x.auto||x.c||fr.some(f=>norm(f)===norm(x.auto))); // quita lo que ya no está en la descripción (si no le pusiste cantidad)
+  fr.forEach(f=>{if(!E.rows.some(x=>x.auto&&norm(x.auto)===norm(f)))E.rows.push(filaDeFrase(f));});
+  $("#xRows").innerHTML=filasHtml();edRefresca();},350);}
+async function crearInsumosNuevos(rows){for(const x of rows){if(!x.on||!x.n||insDe(x.n)||recDe(x.n))continue;
+  const r=await api({accion:"gestion_insumo",token:tok(),insumo:{nombre:x.n,unidad:(U[x.u]||["g"])[0],precio:0,cantidad:1,categoria:"Por clasificar"}});if(!r.ok)throw new Error(r.error||"insumo");}}
+async function guardarEd(b){const E=XS.ed,msg=$("#xMsg");edLee();const rec=edReceta();
+  if(!rec.ingredientes.length){msg.textContent="Agrega al menos un ingrediente.";return;}
+  if(E.modo==="nuevo"){if(!E.nombre){msg.textContent="Escribe el nombre del plato.";$("#eN").focus();return;}if(!E.cat){msg.textContent="Elige o escribe la categoría.";$("#eC").focus();return;}
+    if(!(+E.precio>=100)){msg.textContent="Escribe el precio de venta (si faltan precios de insumos, pon uno provisional).";$("#ePr").focus();return;}}
+  if(E.modo==="prep"&&!(+E.rinde>0)){msg.textContent="Indica cuánto rinde la tanda.";$("#eR").focus();return;}
+  b.disabled=true;msg.textContent="Guardando…";
+  try{
+    if(E.modo==="nuevo"){const nuevos=rec.ingredientes.filter(i=>!insDe(i.n)&&!recDe(i.n)).map(i=>({nombre:i.n,unidad:(U[i.u]||["g"])[0],categoria:"Por clasificar"}));
+      const r=await api({accion:"gestion_plato_nuevo",token:tok(),plato:{nombre:E.nombre,cat:E.cat,desc:E.desc.trim(),precio:Math.round(+E.precio),mundo:E.w,activar:E.activar},nuevos,receta:Object.assign({},rec,{id:""})});
+      if(!r.ok){msg.textContent=r.error==="existe"?"Ya hay un plato con ese nombre en el menú.":r.error==="demo"?"En el modo de ejemplo no se guarda.":r.error==="accion_desconocida"?"Falta actualizar el Apps Script (Nueva versión).":"No se pudo crear.";b.disabled=false;return;}
+      XS.msg=`<b>${esc(E.nombre)}</b> creado a ${C(E.precio)}${E.activar?" y visible en el menú":" · quedó <b>oculto</b> en el menú: actívalo en el Recetario o en el panel del café"}.${r.insumosCreados.length?` Se crearon ${r.insumosCreados.length} insumos nuevos en Bodega (sin precio: se completan con facturas).`:""}`;
+      XS.ed=null;await recargar();return;}
+    await crearInsumosNuevos(E.rows);
+    const k=await api({accion:"receta_guardar",token:tok(),receta:Object.assign({},rec,{id:rec.id&&!/^tmp/.test(rec.id)?rec.id:""})});
+    if(!k.ok){msg.textContent=k.error==="demo"?"En el modo de ejemplo no se guarda.":"No se pudo guardar.";b.disabled=false;return;}
+    if(E.modo==="prep"){const padre=E.padre;await recargar();if(padre){XS.ed=padre;padre.rows.forEach(x=>{if(norm(x.n)===norm(E.nombre))x.nuevo=false;});}else XS.ed=null;XS.msg=`Preparación <b>${esc(E.nombre)}</b> guardada.`;render();return;}
+    let extra="";
+    if(E.aplicar&&+E.precio&&+E.precio!==E.m.p){await recargar();const p=await api({accion:"gestion_piloto",token:tok(),aplicar:k.id,precio:Math.round(+E.precio)}).catch(()=>({ok:false}));
+      extra=p.ok?` Precio en el menú: ${C(E.precio)}.`:p.error==="limite"?" El precio no se cambió: debe estar entre −30 % y +50 % del actual.":" El precio no se cambió (la receta debe estar completa).";}
+    const sinC=rec.ingredientes.filter(i=>!i.c).length;XS.msg=`Receta de <b>${esc(E.nombre)}</b> guardada${sinC?` · faltan ${sinC} cantidades`:""}.${extra}`;XS.ed=null;await recargar();}
+  catch(_){msg.textContent="No se pudo conectar.";b.disabled=false;}}
+
+/* --- eventos del editor --- */
+document.addEventListener("input",e=>{const t=e.target;
+  if(t.id==="xQ"){XS.q=t.value;const p=t.selectionStart;rCruce();const i=$("#xQ");i.focus();try{i.setSelectionRange(p,p);}catch(_){}return;}
+  if(!XS.ed||!t.closest("#sCruce"))return;
+  const tr=t.closest("[data-xr]");if(tr){const x=XS.ed.rows[+tr.dataset.xr];tr.querySelectorAll("[data-xk]").forEach(el=>{const k=el.dataset.xk;x[k]=k==="on"?el.checked:el.value;});if(t.dataset.xk==="u")x._u=1;if(t.dataset.xk==="n"){x.auto=x.auto&&norm(x.n)===norm(x.auto)?x.auto:"";}
+    tr.classList.toggle("off",!x.on);edRefresca();return;}
+  if(t.id==="ePr")XS.ed.precioTocado=true;
+  edLee();if(t.id==="eD"){edDesc();return;}if(["eM","eE","eP","ePr","eR","eRU"].includes(t.id))edRefresca();});
+document.addEventListener("change",e=>{const t=e.target;if(!XS.ed||!t.closest("#sCruce"))return;
+  const tr=t.closest("[data-xr]");if(tr&&t.dataset.xk==="n"){const x=XS.ed.rows[+tr.dataset.xr],ins=insDe(t.value);if(ins&&!x._u)x.u=ins.unidad;x.nuevo=!ins&&!recDe(t.value);if(t.value&&!x.on)x.on=true;const y=scrollY;rEd();window.scrollTo(0,y);return;}
+  if(t.id==="eW"||t.id==="eC"){edLee();edRefresca();}});
+document.addEventListener("click",e=>{const t=e.target.closest("button,[data-xp]");if(!t||!t.closest("#sCruce"))return;
+  if(t.dataset.xp){edMenu(t.dataset.xp);return;}
+  if(t.dataset.xf!=null){XS.f=t.dataset.xf;rCruce();return;}
+  if(t.id==="xNuevo"){edNuevo();setTimeout(()=>{const i=$("#eN");if(i)i.focus();},50);return;}
+  if(t.id==="xBack"&&XS.ed){edLee();XS.ed=XS.ed.modo==="prep"&&XS.ed.padre?XS.ed.padre:null;rCruce();return;}
+  if(t.id==="xAdd"){edLee();XS.ed.rows.push({on:true,n:"",c:"",u:"g",razon:""});rEd();const ins=$$("#sCruce [data-xk=n]");ins[ins.length-1].focus();return;}
+  if(t.dataset.xdel!=null){edLee();XS.ed.rows.splice(+t.dataset.xdel,1);const y=scrollY;rEd();window.scrollTo(0,y);return;}
+  if(t.dataset.xalt){edLee();const x=XS.ed.rows.find(r=>r.alt===t.dataset.xalt);if(x){x.n=t.dataset.xalt;x.nuevo=false;x.u=(insDe(x.n)||{}).unidad||x.u;x.alt="";x.razon="Descripción";}const y=scrollY;rEd();window.scrollTo(0,y);return;}
+  if(t.dataset.xprep){edLee();edPrep(t.dataset.xprep);return;}
+  if(t.id==="eUsa"){edLee();const K=edCosto(),R=precioInteligente({ing:K.ing,empaque:+XS.ed.empaque||0,min:+XS.ed.min||0},{w:XS.ed.w,cat:XS.ed.cat,id:XS.ed.m?XS.ed.m.id:""});if(R){XS.ed.precio=R.rec;$("#ePr").value=R.rec;if($("#eApl")){$("#eApl").checked=true;XS.ed.aplicar=true;}edRefresca();}return;}
+  if(t.id==="xSave"){guardarEd(t);return;}
+});
+
+/* ================= RECETARIO: todas las recetas con ingredientes, pasos y ficha ================= */
+const RT={q:"",t:"",abiertas:new Set(),costos:true};
+const TIPO_RT=[["","Todas"],["Platillo","Platos"],["Bebida","Bebidas"],["Preparación base","Preparaciones"],["Repostería","Repostería"]];
+const tipoRT=r=>{const t=tipoDe(r);return /repost/i.test(t)?"Repostería":t==="Otro"?"Platillo":t;};
+const pasosDe=t=>String(t||"").split(/\n+/).map(x=>x.replace(/^\s*(\d+[.)-]|[-•*])\s*/,"").trim()).filter(Boolean);
+const cantTx=(c,u)=>c?`${N(+c)} ${U_NOM[u]||u}`:"<small class='why'>sin cantidad</small>";
+function menuInfo(r){const m=r.plato?menuDe(r.plato):null;if(!m)return null;const id=m.base||m.id,ME=D.menuEstado||{};return{m,id,activo:ME[id]!==false};}
+function ingRT(r,depth){return `<ul class="rt-ing">${(r.ingredientes||[]).map(i=>{const sub=recDe(i.n,r.id),x=insDe(i.n),l=costoLinea(i,r.id,0);
+  return `<li><span class="rt-q">${cantTx(i.c,i.u)}</span><span class="rt-n">${esc(i.n)}${!x&&!sub?" <small class='why'>no está en Bodega</small>":""}${sub&&(!x||costoBase(x)==null)&&depth<2?`<details class="rt-sub"><summary>ver preparación</summary>${ingRT(sub,depth+1)}</details>`:""}</span>${RT.costos?`<span class="rt-c">${l.ok?C2(l.c):"—"}</span>`:""}</li>`;}).join("")}</ul>`;}
+function fichaRT(r){const f=r.ficha||{},L=[["montaje","Montaje"],["utensilios","Utensilios"],["conservacion","Conservación"],["vida","Vida útil"],["alergenos","Alérgenos"],["control","Control de calidad"]].filter(([k])=>f[k]);
+  return L.length?`<div class="rt-ficha">${L.map(([k,t])=>`<div><span class="mono">${t}</span><p>${esc(f[k])}</p></div>`).join("")}</div>`:"";}
+function cardRT(r){const a=analiza(r),mi=menuInfo(r),ab=RT.abiertas.has(r.id),pas=pasosDe(r.pasos),pd=r.producto||{},prep=tipoRT(r)==="Preparación base";
+  return `<article class="rt-card${ab?" open":""}"><button type="button" class="rt-h" data-rt="${esc(r.id)}" aria-expanded="${ab}">
+    <div><b>${esc(r.nombre)}</b><small>${esc(mi?mi.m.cat:tipoRT(r))} · ${r.ingredientes.length} ingredientes${r.porciones>1?" · rinde "+r.porciones+" porc.":""}${prep&&+pd.rinde?" · rinde "+N(+pd.rinde)+" "+(U_NOM[pd.rindeU]||pd.rindeU):""}${pd.seg?" · "+Math.round(pd.seg/60)+" min":""}</small></div>
+    <div class="rt-tags">${mi?`<span class="pill ${mi.activo?"sano":"incompleto"}">${mi.activo?"En el menú":"Oculto"}</span>`:prep?`<span class="pill info">Preparación</span>`:""}${RT.costos&&!prep?`<span class="pill ${a.estado}">${a.completo?C(a.directo)+(a.costoPct!=null?" · "+P(a.costoPct):""):"Incompleta"}</span>`:""}${!pas.length?`<span class="pill incompleto">Sin pasos</span>`:""}</div></button>
+    ${ab?`<div class="rt-b"><div class="rt-g"><div><h4>Ingredientes</h4>${ingRT(r,0)}${RT.costos&&a.completo&&!prep?`<p class="note">Costo por porción ${C(a.directo)} · precio ${a.precio?C(a.precio):"—"} · ganancia ${a.precio?C(a.gan):"—"}</p>`:""}</div>
+      <div><h4>Paso a paso</h4>${pas.length?`<ol class="rt-pasos">${pas.map(p=>`<li>${esc(p)}</li>`).join("")}</ol>`:`<p class="note">Todavía no tiene pasos. Agrégalos en «Editar».</p>`}${r.notas?`<p class="note"><b>Notas:</b> ${esc(r.notas)}</p>`:""}</div></div>
+      ${fichaRT(r)}
+      <div class="acts"><button class="btn" type="button" data-rted="${esc(r.id)}">Editar ingredientes, pasos y precio</button><button class="btn" type="button" data-rtfi="${esc(r.id)}">Ficha técnica para imprimir</button>
+        ${mi?`<button class="btn ${mi.activo?"":"solid"}" type="button" data-rtact="${esc(mi.id)}" data-v="${mi.activo?0:1}">${mi.activo?"Ocultar del menú":"Mostrar en el menú"}</button>`:""}<span class="msg" data-rtmsg="${esc(r.id)}"></span></div></div>`:""}</article>`;}
+function rRecetario(){
+  const L=D.recetas.filter(r=>(!RT.t||tipoRT(r)===RT.t)&&(!RT.q||norm(r.nombre+" "+r.ingredientes.map(i=>i.n).join(" ")).includes(norm(RT.q)))).sort((a,b)=>a.nombre.localeCompare(b.nombre));
+  const cnt=t=>D.recetas.filter(r=>tipoRT(r)===t).length,sinPasos=D.recetas.filter(r=>!pasosDe(r.pasos).length).length,ocultos=D.recetas.filter(r=>{const m=menuInfo(r);return m&&!m.activo;}).length;
+  $("#sRecetario").innerHTML=`<div class="sec-h"><div><span class="mono">Cocina</span><h2>Recetario</h2><p>Todas las recetas en un solo lugar: toca una para ver sus ingredientes, el paso a paso y su ficha. Las preparaciones (salsas, bases) se despliegan dentro del plato que las usa.</p></div>
+    <div class="acts"><button class="btn solid" type="button" data-goto="cruce">+ Plato nuevo</button></div></div>
+  <div class="kpis"><div class="kpi"><span>Recetas</span><b>${D.recetas.length}</b><small>${cnt("Platillo")} platos · ${cnt("Bebida")} bebidas</small></div><div class="kpi"><span>Preparaciones base</span><b>${cnt("Preparación base")}</b></div><div class="kpi ${sinPasos?"warn":"ok"}"><span>Sin paso a paso</span><b>${sinPasos}</b></div><div class="kpi"><span>Ocultas en el menú</span><b>${ocultos}</b><small>listas para activar</small></div></div>
+  <div class="bar" style="margin-top:16px"><input type="search" id="rtQ" placeholder="Buscar receta o ingrediente…" value="${esc(RT.q)}"><div class="chips">${TIPO_RT.map(([k,t])=>`<button type="button" data-rtt="${k}" aria-pressed="${RT.t===k}">${t}</button>`).join("")}</div><label class="chk"><input type="checkbox" id="rtC" ${RT.costos?"checked":""}> Ver costos</label></div>
+  <div class="rt-list">${L.map(cardRT).join("")||`<div class="empty">${D.recetas.length?"No hay recetas con ese filtro.":"Todavía no hay recetas. Ármalas en «Armar recetas»."}</div>`}</div>`;}
+document.addEventListener("input",e=>{if(e.target.id==="rtQ"){RT.q=e.target.value;const p=e.target.selectionStart;rRecetario();const i=$("#rtQ");i.focus();try{i.setSelectionRange(p,p);}catch(_){}}});
+document.addEventListener("change",e=>{if(e.target.id==="rtC"){RT.costos=e.target.checked;rRecetario();}});
+document.addEventListener("click",async e=>{const t=e.target.closest("button");if(!t||!t.closest("#sRecetario"))return;
+  if(t.dataset.rt){const id=t.dataset.rt;RT.abiertas.has(id)?RT.abiertas.delete(id):RT.abiertas.add(id);rRecetario();return;}
+  if(t.dataset.rtt!=null){RT.t=t.dataset.rtt;rRecetario();return;}
+  if(t.dataset.rted){const r=D.recetas.find(x=>x.id===t.dataset.rted);if(!r)return;irA("cruce");
+    if(tipoRT(r)==="Preparación base"){XS.ed=null;edPrep(r.nombre);}else if(r.plato&&menuDe(r.plato))edMenu(r.plato);else{XS.ed={modo:"menu",m:{id:r.plato||"",n:r.nombre,cat:tipoRT(r),w:tipoRT(r)==="Bebida"?"bebidas":"cocina",p:precioDe(r)},r,nombre:r.nombre,w:tipoRT(r)==="Bebida"?"bebidas":"cocina",cat:tipoRT(r),desc:"",rows:r.ingredientes.map(i=>({on:true,n:i.n,c:i.c||"",u:i.u||"g"})),porciones:r.porciones||1,min:(r.producto||{}).seg?Math.round(r.producto.seg/60):8,empaque:+(r.producto||{}).empaque||0,precio:precioDe(r),pasos:r.pasos||""};render();}return;}
+  if(t.dataset.rtfi){irA("fichas");await CAFE.fiAbrir(t.dataset.rtfi);CAFE.fiLoad();return;}
+  if(t.dataset.rtact){const on=t.dataset.v==="1",r=D.recetas.find(x=>(menuInfo(x)||{}).id===t.dataset.rtact),mi=r&&menuInfo(r);t.disabled=true;
+    const k=await api({accion:"gestion_plato_activo",token:tok(),id:t.dataset.rtact,activo:on,cat:mi?mi.m.cat:"",nombre:mi?mi.m.n:""}).catch(()=>({ok:false}));
+    if(k.ok){D.menuEstado=Object.assign({},D.menuEstado,{[t.dataset.rtact]:on});rRecetario();}else{t.disabled=false;const m=document.querySelector(`[data-rtmsg="${r?r.id:""}"]`);if(m)m.textContent=k.error==="demo"?"En el modo de ejemplo no se guarda.":"No se pudo cambiar.";}return;}
+});
+
+/* ================= RESUMEN: vista sencilla (gráfica) y vista detallada ================= */
+const LS={get:(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:v;}catch(_){return d;}},set:(k,v)=>{try{localStorage.setItem(k,v);}catch(_){}}};
+let VISTA=LS.get("nostro-vista","simple");
+const BLK_ABIERTOS=new Set(JSON.parse(LS.get("nostro-blk","[]")||"[]"));
+/* bloque desplegable que recuerda si lo dejaste abierto */
+function blk(id,titulo,html,abierto){const open=BLK_ABIERTOS.has(id)||(abierto&&!BLK_ABIERTOS.has("-"+id));
+  return `<details class="blk" data-blk="${id}" ${open?"open":""}><summary><span>${titulo}</span><i aria-hidden="true"></i></summary><div class="blk-b">${html}</div></details>`;}
+document.addEventListener("toggle",e=>{const d=e.target;if(!d.dataset||!d.dataset.blk)return;const id=d.dataset.blk;
+  BLK_ABIERTOS.delete(id);BLK_ABIERTOS.delete("-"+id);BLK_ABIERTOS.add(d.open?id:"-"+id);LS.set("nostro-blk",JSON.stringify([...BLK_ABIERTOS]));},true);
+
+const MES_L=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","setiembre","octubre","noviembre","diciembre"];
+function rResumen(){const R=datosResumen(),{K,mesN}=R;
+  $("#sResumen").innerHTML=`<div class="sec-h rs-h"><div><span class="mono">Salud del negocio · ${mesN} ${K.y}</span><h2>Resumen</h2></div>
+    <div class="seg" role="tablist" aria-label="Tipo de vista"><button type="button" role="tab" data-vista="simple" aria-selected="${VISTA==="simple"}">Sencilla</button><button type="button" role="tab" data-vista="detalle" aria-selected="${VISTA==="detalle"}">Detallada</button></div></div>
+  ${VISTA==="simple"?simpleHtml(R):detalleHtml(R)}`;
+  if(R.hay&&$(".chart g.col"))ligarGrafico();}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-vista]");if(!b)return;VISTA=b.dataset.vista;LS.set("nostro-vista",VISTA);rResumen();});
+
+/* --- vista sencilla --- */
+function ult30(K){const hoy=new Date(K.hoy+"T12:00:00Z");let v=0,d=0;for(let i=1;i<=30;i++){const x=new Date(hoy);x.setUTCDate(x.getUTCDate()-i);const f=D.ventas[x.toISOString().slice(0,10)];if(f){v+=sinIva(f.neta);d++;}}return{v,d};}
+function simpleHtml(R){const {K,V,A,hay,util,alertas,top}=R,mesN=MES_L[K.mo],u30=ult30(K);
+  // 1) mensaje principal
+  let est="",ico="i",msg="",sub="";
+  if(!K.G){est="warn";ico="!";msg="Configura los gastos del mes";sub="Sin ellos no se puede saber si el mes da para cubrir todo.";}
+  else if(!hay){est="";ico="i";msg="Sube los cierres de MOZZO";sub="Con las ventas del mes aparece aquí cómo vamos.";}
+  else if(!V.dv){est="";ico="i";msg=`${mesN.charAt(0).toUpperCase()+mesN.slice(1)} recién empieza`;sub=u30.d?`En los últimos 30 días vendiste ${C(u30.v)}: ${C(u30.v/u30.d)} por día abierto${K.metaDia?` (la meta es ${C(K.metaDia)})`:""}.`:"Cuando subas los cierres de este mes aparece aquí cómo vamos.";}
+  else if(V.proy>=K.eq){est="ok";ico="✓";msg=`Vamos bien en ${mesN}`;sub=`Al ritmo actual cubrimos los gastos y quedan unos ${C(util)} de utilidad.`;}
+  else{const falta=K.eq-V.proy,dr=Math.max(1,K.dias-V.abiertosHasta);est="bad";ico="!";msg=`Faltan ${C(falta)} para cubrir ${mesN}`;sub=`Son ${C(falta/dr)} más por cada día que queda abierto.`;}
+  // 2) barra vendido / proyección / equilibrio
+  const mx=Math.max(K.eq,V.proy,V.v)*1.08||1,w=v=>Math.max(0,Math.min(100,v/mx*100));
+  const bullet=K.G&&V.dv?`<div class="rs-bl" role="img" aria-label="Vendido ${C(V.v)}, proyección ${C(V.proy)}, equilibrio ${C(K.eq)}">
+      <div class="rs-bl-t"><i class="pr" style="width:${w(V.proy)}%" data-tip="Proyección del mes: ${C(V.proy)}"></i><i class="v" style="width:${w(V.v)}%" data-tip="Vendido hasta hoy: ${C(V.v)}"></i><b class="eq" style="left:${w(K.eq)}%" data-tip="Punto de equilibrio: ${C(K.eq)}"></b></div>
+      <div class="rs-bl-l"><span><i class="v"></i>Vendido <b>${C(V.v)}</b></span><span><i class="pr"></i>Proyección <b>${C(V.proy)}</b></span><span><i class="eq"></i>Equilibrio <b>${C(K.eq)}</b></span></div></div>`:"";
+  // 3) tarjetas
+  const prom=V.dv?V.prom:u30.d?u30.v/u30.d:0,tiles=[
+    ["Ventas del mes",hay?C(V.v):"—",V.dv?`${V.dv} días con ventas`:"sin cierres","",null],
+    ["Utilidad estimada",V.dv&&K.G?C(util):"—",V.dv&&K.G?(util>=0?"▲ ganancia":"▼ pérdida"):"proyección del mes",V.dv&&K.G?(util>=0?"ok":"bad"):"",null],
+    ["Venta por día",prom?C(prom):"—",(K.metaDia?`meta ${C(K.metaDia)}`:"configura gastos")+(!V.dv&&prom?" · últimos 30 días":""),prom&&K.metaDia?(prom>=K.metaDia?"ok":"warn"):"",prom&&K.metaDia?Math.min(100,prom/K.metaDia*100):null],
+    ["Costo de insumos",P(K.fc),`meta ${D.cfg.objetivo} % del precio`,K.fcReal?(K.fc<=D.cfg.objetivo?"ok":K.fc<=D.cfg.objetivo+5?"warn":"bad"):"",K.fcReal?Math.min(100,K.fc/(D.cfg.objetivo*1.5)*100):null]];
+  // 4) salud del menú
+  const cuenta={sano:0,vigilar:0,alto:0,incompleto:0};A.filter(x=>tipoDe(x.r)!=="Preparación base").forEach(x=>cuenta[x.a.estado]=(cuenta[x.a.estado]||0)+1);
+  const seg=[["sano","Sanos","ok"],["vigilar","Vigilar","warn"],["alto","Costo alto","bad"],["incompleto","Sin costo completo","mute"]],tot=Object.values(cuenta).reduce((a,b)=>a+b,0)+R.sinRec;
+  const segs=seg.map(([k,t,c])=>[t,c,k==="incompleto"?cuenta[k]+R.sinRec:cuenta[k]]).filter(x=>x[2]);
+  const salud=tot?`<div class="rs-seg" role="img" aria-label="${segs.map(s=>s[0]+": "+s[2]).join(", ")}">${segs.map(([t,c,n])=>`<i class="${c}" style="flex:${n}" data-tip="${t}: ${n} ${n===1?"producto":"productos"}"></i>`).join("")}</div>
+    <ul class="rs-leg">${segs.map(([t,c,n])=>`<li><i class="${c}"></i><span>${t}</span><b>${n}</b></li>`).join("")}</ul>`:`<div class="empty">Arma las recetas para ver aquí cuáles dejan buen margen.</div>`;
+  // 5) los que más dejan
+  const T=top.slice(0,5),gmax=T.length?T[0].a.gan:1;
+  const ranking=T.length?`<ul class="rs-hb">${T.map(x=>`<li data-ped="${esc(x.r.id)}" data-tip="${esc(x.r.nombre)}: precio ${C(x.a.precio)} · costo ${C(x.a.directo)} · margen ${P(x.a.margen)}"><span class="n">${esc(x.r.nombre)}</span><span class="b"><i style="width:${Math.max(4,x.a.gan/gmax*100)}%"></i></span><b>${C(x.a.gan)}</b></li>`).join("")}</ul><p class="note">Ganancia por unidad vendida. Recomiéndalos y ponlos a la vista.</p>`:`<div class="empty">Aparecen cuando hay recetas completas con precio.</div>`;
+  // 6) atender
+  const imp=alertas.filter(a=>a[0]!=="ok").slice(0,3);
+  return `<div class="rs-hero ${est}"><div class="rs-msg"><span class="rs-ico" aria-hidden="true">${ico}</span><div><b>${msg}</b><small>${sub}</small></div></div>${bullet}</div>
+  <div class="rs-tiles">${tiles.map(([t,v,s,c,pc])=>`<div class="rs-t ${c}"><span>${t}</span><b>${v}</b>${pc!=null?`<div class="rs-mini"><i style="width:${pc}%"></i></div>`:""}<small>${s}</small></div>`).join("")}</div>
+  <div class="rs-g">
+    <div class="card rs-w"><h3>Ventas por día <small>últimos 30 días</small></h3>${hay?grafico(K):`<div class="empty">Sube los cierres de MOZZO en <b>Ventas y cierres</b>.</div>`}</div>
+    <div class="card"><h3>Qué atender ${imp.length?`<small>${alertas.filter(a=>a[0]!=="ok").length}</small>`:""}</h3>${imp.length?`<ul class="alerts">${imp.map(([c,t,tab,l])=>`<li class="${c}"><span>${t}</span>${tab?`<button type="button" class="link" data-go="${tab}">${l} →</button>`:""}</li>`).join("")}</ul>${alertas.length>3?`<button type="button" class="link" data-vista="detalle">Ver todo en la vista detallada →</button>`:""}`:`<p class="rs-ok">✓ Nada urgente por ahora.</p>`}</div>
+    <div class="card"><h3>Salud del menú <small>${tot} productos</small></h3>${salud}<button type="button" class="link" data-go="productos">Ver costos y precios →</button></div>
+    <div class="card"><h3>Los que más te dejan</h3>${ranking}</div>
+  </div>`;}
+
+/* --- tooltip para cualquier elemento con data-tip --- */
+document.addEventListener("mousemove",e=>{const t=e.target.closest&&e.target.closest("[data-tip]"),tip=$("#tip");if(!tip)return;
+  if(!t){if(tip.dataset.own){tip.hidden=true;delete tip.dataset.own;}return;}
+  tip.hidden=false;tip.dataset.own="1";tip.textContent=t.dataset.tip;tip.style.left=Math.min(innerWidth-220,e.clientX+14)+"px";tip.style.top=(e.clientY-12)+"px";});
+
+/* ================= INTERFAZ MÁS LIMPIA ================= */
+/* 1) menú lateral: grupos que se pliegan (se recuerda) */
+const GRUPOS_CERR=new Set(JSON.parse(LS.get("nostro-grupos","[]")||"[]"));
+function aplicaGrupos(){let g=null;$$("#tabs > *").forEach(el=>{if(el.classList.contains("ng")){g=el.textContent.trim();el.classList.toggle("cerrado",GRUPOS_CERR.has(g));el.setAttribute("role","button");el.tabIndex=0;el.setAttribute("aria-expanded",!GRUPOS_CERR.has(g));return;}
+  el.hidden=!!g&&GRUPOS_CERR.has(g)&&el.getAttribute("aria-selected")!=="true";});}
+function toggleGrupo(el){const g=el.textContent.trim();GRUPOS_CERR.has(g)?GRUPOS_CERR.delete(g):GRUPOS_CERR.add(g);LS.set("nostro-grupos",JSON.stringify([...GRUPOS_CERR]));aplicaGrupos();}
+$("#tabs").addEventListener("click",e=>{const g=e.target.closest(".ng");if(g)toggleGrupo(g);});
+$("#tabs").addEventListener("keydown",e=>{const g=e.target.closest(".ng");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();toggleGrupo(g);}});
+/* 2) los textos largos de explicación quedan plegados en «¿Cómo funciona?» */
+function plegaIntros(root){(root||document).querySelectorAll(".sec-h > div > p, .vn-head > div > p").forEach(p=>{if(p.closest(".intro")||p.textContent.trim().length<90)return;
+  const d=document.createElement("details");d.className="intro";d.innerHTML="<summary>¿Cómo funciona?</summary>";p.replaceWith(d);d.appendChild(p);});}
+new MutationObserver(()=>{plegaIntros($("main"));aplicaGrupos();}).observe(document.querySelector("main")||document.body,{childList:true,subtree:true});
+aplicaGrupos();
 /* ===== Módulo de cocina, ventas, equipo y tablero (venía de la página del café) ===== */
 (function(){
 const $=s=>document.querySelector(s);
@@ -2748,7 +3123,7 @@ document.addEventListener("pointermove",e=>{const t=e.target.closest&&e.target.c
   if(!t){tip.hidden=true;return;}tip.textContent=t.dataset.tip;tip.hidden=false;const x=Math.min(innerWidth-tip.offsetWidth-10,e.clientX+14),y=e.clientY-tip.offsetHeight-12;tip.style.left=x+"px";tip.style.top=(y<8?e.clientY+18:y)+"px";});
 
 
-window.CAFE={recLoad,fiLoad,eqLoad,vnCargas,ciLoad,meLoad,tbLoad,REC:()=>REC};
+window.CAFE={recLoad,fiLoad,eqLoad,vnCargas,ciLoad,meLoad,tbLoad,REC:()=>REC,fiAbrir:async id=>{FI.sel=id;FI.por=0;await recLoad();}};
 })();
 </script>
 </body>
